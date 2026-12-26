@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Rizaldi Sakim Suhadi — Interactive 90s Pixel Retro Portfolio
-   Data sourced strictly from the provided resume PDF.
+   Rizaldi Sakim Suhadi — Ethereal Glass 3D Portfolio
+   Resume data sourced strictly from the provided resume PDF.
    ========================================================================== */
 
 (() => {
@@ -8,6 +8,7 @@
 
   const RESUME = {
     name: "Rizaldi Sakim Suhadi",
+    wordmark: "RIZALDI",
     location: "Jeddah, Saudi Arabia",
     email: "rizaldisakims@gmail.com",
     phone: "+966567954116",
@@ -16,20 +17,16 @@
     portfolioDisplay: "rizaldisakim.github.io/my_portfolio/",
     portfolioUrl: "https://rizaldisakim.github.io/my_portfolio/",
 
-    summaryParagraphs: [
-      "Hi, I'm Rizaldi Sakim Suhadi, based in Jeddah, Saudi Arabia.",
-      "I'm a Computer Science undergraduate and Production Administrator.",
-      "I work across Linux system administration, IoT automation, and ERP systems.",
-      "I combine operational leadership on the floor with technical infrastructure work."
-    ],
+    summaryLead:
+      "Computer Science undergraduate and Production Administrator based in Jeddah, Saudi Arabia. I work across Linux system administration, IoT automation, and ERP systems — pairing operational leadership on the production floor with hands-on infrastructure engineering.",
 
     highlights: [
-      { value: "300+", text: "production personnel covered by shift schedules and overtime planning" },
-      { value: "10+", text: "supervisors and foremen trained in Microsoft Dynamics NAV workshops" },
-      { value: "19 areas", text: "monitored using stale data detection for Zigbee temperature sensors" },
-      { value: "95.28%", text: "accuracy (4.72% error margin) in long-term IoT telemetry testing" },
-      { value: "100%", text: "Proxmox cluster uptime with zero critical incidents during internship" },
-      { value: "7", text: "technical certifications completed across systems, cloud, security, and SQL" }
+      { value: "300+", label: "production personnel covered by shift schedules and overtime planning" },
+      { value: "10+", label: "supervisors and foremen trained in Dynamics NAV workshops" },
+      { value: "19 areas", label: "monitored with stale data detection for Zigbee temperature sensors" },
+      { value: "95.28%", label: "telemetry accuracy (4.72% error margin) during long-term IoT testing" },
+      { value: "100%", label: "Proxmox cluster uptime with zero critical incidents during internship" },
+      { value: "7", label: "certifications across systems, cloud, security, and SQL" }
     ],
 
     experience: [
@@ -183,35 +180,81 @@
   };
 
   const SUBJECTS = [
-    { id: "summary", label: "Summary", file: "summary.txt", key: "gs", num: "1" },
-    { id: "experience", label: "Experience", file: "experience.txt", key: "ge", num: "2" },
-    { id: "education", label: "Education", file: "education.txt", key: "gd", num: "3" },
-    { id: "certifications", label: "Certifications", file: "certifications.txt", key: "gc", num: "4" },
-    { id: "skills", label: "Skills", file: "skills.txt", key: "gk", num: "5" },
-    { id: "contact", label: "Contact", file: "contact.txt", key: "gx", num: "6" },
-    { id: "all", label: "Show All", file: "all_resume.txt", key: "ga", num: "7", dividerBefore: true }
+    { id: "summary", label: "Summary", key: "gs", num: "1" },
+    { id: "experience", label: "Experience", key: "ge", num: "2" },
+    { id: "education", label: "Education", key: "gd", num: "3" },
+    { id: "certifications", label: "Certifications", key: "gc", num: "4" },
+    { id: "skills", label: "Skills", key: "gk", num: "5" },
+    { id: "contact", label: "Contact", key: "gx", num: "6" },
+    { id: "all", label: "All", key: "ga", num: "7", sepBefore: true }
   ];
 
-  // Authentic 16x16 pixel-art SVG icon paths (shape-rendering: crispEdges)
-  const PIXEL_ICONS = {
-    mail: [
-      "M1 3h14v10H1V3zm1 1v1h1v1h2v1h2v1h2V7h2V6h2V5h1V4H2zm0 2v6h12V6h-1v1h-2v1H9v1H7V8H5V7H3V6H2z"
+  // Clean 6x7 architectural glyphs for seamless solid 3D extruded monolith SVG
+  const MONOLITH_GLYPHS = {
+    R: [
+      "111110",
+      "110011",
+      "110011",
+      "111110",
+      "110110",
+      "110011",
+      "110011"
     ],
-    phone: [
-      "M2 2h4v3H4v2h1v2h1v1h1v1h2v1h2v-2h3v4h-3v-1H8v-1H6v-1H5v-1H4V8H3V5H2V2z"
+    I: [
+      "111111",
+      "001100",
+      "001100",
+      "001100",
+      "001100",
+      "001100",
+      "111111"
     ],
-    linkedin: [
-      "M2 2h2v2H2V2z",
-      "M2 6h2v8H2V6z",
-      "M6 6h2v1h1V6h3v1h1v1h1v6h-2V9h-1V8H9v1H8v5H6V6z"
+    Z: [
+      "111111",
+      "000011",
+      "000110",
+      "001100",
+      "011000",
+      "110000",
+      "111111"
     ],
-    globe: [
-      "M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2V1zm1 2v1H4v2h3V3H6zm3 0v3h3V4h-2V3H9zM3 7v2h4V7H3zm6 0v2h4V7H9zm-5 3v2h2v1h1v-3H4zm5 0v3h1v-1h2v-2H9z"
+    A: [
+      "011110",
+      "110011",
+      "110011",
+      "111111",
+      "110011",
+      "110011",
+      "110011"
     ],
-    copy: [
-      "M5 1h9v10h-2V3H5V1z",
-      "M2 4h9v11H2V4zm2 2v7h5V6H4z"
+    L: [
+      "110000",
+      "110000",
+      "110000",
+      "110000",
+      "110000",
+      "110000",
+      "111111"
+    ],
+    D: [
+      "111110",
+      "110011",
+      "110011",
+      "110011",
+      "110011",
+      "110011",
+      "111110"
     ]
+  };
+
+  // Ultra-light 1.35px stroke precision icons
+  const LINE_ICONS = {
+    mail: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5 12 13l8-5.5"/></svg>`,
+    phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h3l1.4 4.2-2.1 1.6a13.5 13.5 0 0 0 5.8 5.8l1.6-2.1 4.2 1.4v3A2.5 2.5 0 0 1 18 20C9.7 20 4 14.3 4 6a2.5 2.5 0 0 1 2.6-2.5z"/></svg>`,
+    linkedin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 10.5V16M8 7.6v.1M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M12 10.5V16"/></svg>`,
+    globe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 12h16.4M12 3.5c2.6 2.5 3.9 5.3 3.9 8.5s-1.3 6-3.9 8.5c-2.6-2.5-3.9-5.3-3.9-8.5s1.3-6 3.9-8.5z"/></svg>`,
+    copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.8A2.3 2.3 0 0 0 13.2 4.5H6.8a2.3 2.3 0 0 0-2.3 2.3v6.4a2.3 2.3 0 0 0 2.3 2.3h1.7"/></svg>`,
+    "arrow-up-right": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>`
   };
 
   const STORAGE_KEYS = {
@@ -221,25 +264,20 @@
 
   const state = {
     activeSubject: "summary",
-    // Sub-toggles for Experience roles (true = expanded)
     expandedExp: {
       "exp-prod-admin": true,
       "exp-iiot": true,
       "exp-cyber": true
     },
-    expFilter: "all", // all | pinehill | siber
-    // Sub-toggles for Certifications
-    certFilter: "all", // all | systems | security | data
+    expFilter: "all",
+    certFilter: "all",
     expandedCerts: {},
-    // Sub-toggles for Skills categories (true = visible/expanded)
     activeSkillGroups: {
       "skill-devops": true,
       "skill-security": true,
       "skill-lang": true
     },
-    // Sub-toggle for Education details
     eduExpanded: true,
-    // Keyboard navigation state
     cursorIndex: 0,
     chord: "",
     chordTimer: null,
@@ -247,38 +285,310 @@
   };
 
   // DOM References
+  const elHero = document.getElementById("hero");
+  const elWordmark3d = document.getElementById("wordmark-3d");
   const elBorderTracerLayer = document.getElementById("border-tracer-layer");
   const elSubjectButtons = document.getElementById("subject-buttons");
+  const elStageHeading = document.getElementById("stage-heading");
+  const elStageMeta = document.getElementById("stage-meta");
   const elSubtoggleBar = document.getElementById("subtoggle-bar");
-  const elBufferContent = document.getElementById("buffer-content");
-  const elBufferCmd = document.getElementById("buffer-cmd");
-  const elBufferCount = document.getElementById("buffer-count");
-  const elStatusFile = document.getElementById("status-file");
+  const elStageContent = document.getElementById("stage-content");
   const elStatusMsg = document.getElementById("status-message");
   const elStatusPos = document.getElementById("status-pos");
   const elBtnCrt = document.getElementById("btn-toggle-crt");
+  const elBtnShortcuts = document.getElementById("btn-shortcuts");
+  const elShortcutsPopover = document.getElementById("shortcuts-popover");
+  const elBtnCloseShortcuts = document.getElementById("btn-close-shortcuts");
   const elBtnQuickCopy = document.getElementById("btn-quick-copy-email");
+  const elQuickCopyLabel = document.getElementById("quick-copy-label");
   const elBtnFooterPrint = document.getElementById("btn-footer-print");
   const elPrintResume = document.getElementById("print-resume");
 
   /* ========================================================================
-     1. Pixel Icon Rendering & Random 0.5s Border-Circling Tracer
+     1. Seamless Sculpted 3D Vector Monolith Wordmark + Pointer Parallax
      ======================================================================== */
-  function renderPixelIcons() {
+  function render3dWordmark() {
+    if (!elWordmark3d) return;
+    const word = RESUME.wordmark;
+    const S = 16; // cell size
+    const colsPer = 6;
+    const rowsPer = 7;
+    const gapCols = 1.25;
+    const dx = 13; // 3D oblique extrusion X
+    const dy = 18; // 3D oblique extrusion Y
+    const padX = 18;
+    const padTop = 10;
+
+    const totalCols = word.length * colsPer + (word.length - 1) * gapCols;
+    const width = Math.ceil(totalCols * S + dx + padX * 2);
+    const height = Math.ceil(rowsPer * S + dy + 42);
+
+    // Build global occupancy map (per letter so letters never merge)
+    const cells = [];
+    for (let li = 0; li < word.length; li++) {
+      const bm = MONOLITH_GLYPHS[word[li]];
+      if (!bm) continue;
+      const baseX = padX + li * (colsPer + gapCols) * S;
+      const has = (r, c) =>
+        r >= 0 && r < rowsPer && c >= 0 && c < colsPer && bm[r][c] === "1";
+
+      for (let r = 0; r < rowsPer; r++) {
+        for (let c = 0; c < colsPer; c++) {
+          if (!has(r, c)) continue;
+          cells.push({
+            x: baseX + c * S,
+            y: padTop + r * S,
+            r,
+            c,
+            topOpen: !has(r - 1, c),
+            botOpen: !has(r + 1, c),
+            leftOpen: !has(r, c - 1),
+            rightOpen: !has(r, c + 1)
+          });
+        }
+      }
+    }
+
+    // Painter's order for dx>0, dy>0: draw back-most (largest r, then largest c) walls first
+    const wallCells = [...cells].sort((a, b) => (b.y - a.y) || (b.x - a.x));
+    const backSil = [];
+    const rightWalls = [];
+    const botWalls = [];
+    const frontFaces = [];
+    const rimTops = [];
+    const rimLefts = [];
+
+    for (const cell of wallCells) {
+      const { x, y, rightOpen, botOpen } = cell;
+      backSil.push(
+        `<rect x="${x + dx}" y="${y + dy}" width="${S + 0.5}" height="${S + 0.5}" fill="#17072e"/>`
+      );
+      if (rightOpen) {
+        rightWalls.push(
+          `<polygon points="${x + S},${y} ${x + S + dx},${y + dy} ${x + S + dx},${y + S + dy} ${x + S},${y + S}" fill="url(#sideRight)" stroke="#3e1872" stroke-width="0.4"/>`
+        );
+      }
+      if (botOpen) {
+        botWalls.push(
+          `<polygon points="${x},${y + S} ${x + S},${y + S} ${x + S + dx},${y + S + dy} ${x + dx},${y + S + dy}" fill="url(#sideBottom)" stroke="#1b0736" stroke-width="0.4"/>`
+        );
+      }
+    }
+
+    // Crisp smooth solid front face + specular inner rim edges
+    for (const cell of cells) {
+      const { x, y, topOpen, leftOpen } = cell;
+      frontFaces.push(
+        `<rect x="${x}" y="${y}" width="${S + 0.6}" height="${S + 0.6}" fill="url(#frontFace)"/>`
+      );
+      if (topOpen) {
+        rimTops.push(
+          `<line x1="${x}" y1="${y + 0.9}" x2="${x + S}" y2="${y + 0.9}" stroke="#f7efff" stroke-width="1.8" stroke-linecap="square"/>`
+        );
+      }
+      if (leftOpen) {
+        rimLefts.push(
+          `<line x1="${x + 0.9}" y1="${y}" x2="${x + 0.9}" y2="${y + S}" stroke="rgba(245,235,255,0.58)" stroke-width="1.2" stroke-linecap="square"/>`
+        );
+      }
+    }
+
+    const cx = width / 2;
+    const shadowY = padTop + rowsPer * S + dy + 16;
+
+    elWordmark3d.innerHTML =
+      `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">` +
+      `<defs>` +
+      `<linearGradient id="frontFace" x1="0" y1="${padTop}" x2="0" y2="${padTop + rowsPer * S}" gradientUnits="userSpaceOnUse">` +
+      `<stop offset="0%" stop-color="#f7efff"/>` +
+      `<stop offset="32%" stop-color="#dbc4ff"/>` +
+      `<stop offset="72%" stop-color="#a67df7"/>` +
+      `<stop offset="100%" stop-color="#7643dc"/>` +
+      `</linearGradient>` +
+      `<linearGradient id="sideRight" x1="0" y1="0" x2="1" y2="1">` +
+      `<stop offset="0%" stop-color="#6b34c4"/>` +
+      `<stop offset="55%" stop-color="#3c1675"/>` +
+      `<stop offset="100%" stop-color="#1d093c"/>` +
+      `</linearGradient>` +
+      `<linearGradient id="sideBottom" x1="0" y1="0" x2="0" y2="1">` +
+      `<stop offset="0%" stop-color="#3a166e"/>` +
+      `<stop offset="100%" stop-color="#110424"/>` +
+      `</linearGradient>` +
+      `<radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">` +
+      `<stop offset="0%" stop-color="rgba(139, 92, 246, 0.34)"/>` +
+      `<stop offset="55%" stop-color="rgba(88, 28, 135, 0.14)"/>` +
+      `<stop offset="100%" stop-color="rgba(0, 0, 0, 0)"/>` +
+      `</radialGradient>` +
+      `</defs>` +
+      `<ellipse cx="${cx}" cy="${shadowY}" rx="${width * 0.44}" ry="18" fill="url(#floorShadow)"/>` +
+      `<g>${backSil.join("")}</g>` +
+      `<g>${botWalls.join("")}${rightWalls.join("")}</g>` +
+      `<g>${frontFaces.join("")}</g>` +
+      `<g>${rimLefts.join("")}${rimTops.join("")}</g>` +
+      `</svg>`;
+  }
+
+  function setupWordmarkParallax() {
+    if (!elHero || !elWordmark3d) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia && window.matchMedia("(hover: none)").matches) return;
+
+    elHero.addEventListener("pointermove", (e) => {
+      const rect = elHero.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      const rx = (6 - ny * 16).toFixed(2);
+      const ry = (-4 + nx * 18).toFixed(2);
+      elWordmark3d.style.setProperty("--tilt-x", `${rx}deg`);
+      elWordmark3d.style.setProperty("--tilt-y", `${ry}deg`);
+    });
+
+    elHero.addEventListener("pointerleave", () => {
+      elWordmark3d.style.setProperty("--tilt-x", "4deg");
+      elWordmark3d.style.setProperty("--tilt-y", "-3deg");
+    });
+  }
+
+  function renderIcons() {
     document.querySelectorAll("[data-icon]").forEach((el) => {
       const name = el.getAttribute("data-icon");
-      const paths = PIXEL_ICONS[name];
-      if (!paths) return;
-      const fillRule = name === "mail" || name === "globe" || name === "copy" ? ' fill-rule="evenodd"' : "";
-      el.innerHTML =
-        `<svg viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">` +
-        paths.map((d) => `<path d="${d}"${fillRule}/>`).join("") +
-        `</svg>`;
+      if (LINE_ICONS[name]) el.innerHTML = LINE_ICONS[name];
     });
   }
 
   /* ========================================================================
-     2. Helpers
+     2. Delicate 0.5s Random Perimeter Tracer Animation
+     ======================================================================== */
+  function startRandomBorderTracer() {
+    if (!elBorderTracerLayer) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const selector = [
+      ".stage-shell",
+      ".island-nav",
+      ".quick-pill",
+      ".metric-card",
+      ".entry-card",
+      ".skill-group",
+      ".skill-tag",
+      ".chip-toggle",
+      ".contact-row",
+      ".btn-island"
+    ].join(", ");
+
+    let lastTarget = null;
+    let timerId = null;
+
+    function pickCandidate() {
+      const candidates = Array.from(document.querySelectorAll(selector)).filter((el) => {
+        if (el.offsetParent === null) return false;
+        const rect = el.getBoundingClientRect();
+        return (
+          rect.width >= 36 &&
+          rect.height >= 24 &&
+          rect.bottom > 12 &&
+          rect.top < window.innerHeight - 12 &&
+          rect.right > 12 &&
+          rect.left < window.innerWidth - 12
+        );
+      });
+      if (!candidates.length) return null;
+      const pool = candidates.length > 1 ? candidates.filter((el) => el !== lastTarget) : candidates;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function launchTrace() {
+      if (document.hidden) {
+        scheduleNext(1400);
+        return;
+      }
+
+      const target = pickCandidate();
+      if (!target) {
+        scheduleNext(1400);
+        return;
+      }
+      lastTarget = target;
+
+      const startRect = target.getBoundingClientRect();
+      const cs = window.getComputedStyle(target);
+      const rawRadius = parseFloat(cs.borderTopLeftRadius) || 0;
+      const pad = 1;
+      const w = Math.max(20, Math.round(startRect.width + pad * 2));
+      const h = Math.max(18, Math.round(startRect.height + pad * 2));
+      const rx = Math.min(Math.round(rawRadius + pad), Math.floor(Math.min(w, h) / 2));
+
+      const startOffset = -[0, 25, 50, 75][Math.floor(Math.random() * 4)];
+      const endOffset = startOffset - 100;
+
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("class", "border-tracer-svg");
+      svg.setAttribute("width", String(w));
+      svg.setAttribute("height", String(h));
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      svg.setAttribute("aria-hidden", "true");
+      svg.style.setProperty("--trace-start", String(startOffset));
+      svg.style.setProperty("--trace-end", String(endOffset));
+      svg.style.transform = `translate3d(${Math.round(startRect.left - pad)}px, ${Math.round(startRect.top - pad)}px, 0)`;
+
+      const mkRect = (cls) => {
+        const r = document.createElementNS(svgNS, "rect");
+        r.setAttribute("class", cls);
+        r.setAttribute("x", "1");
+        r.setAttribute("y", "1");
+        r.setAttribute("width", String(w - 2));
+        r.setAttribute("height", String(h - 2));
+        r.setAttribute("rx", String(rx));
+        r.setAttribute("ry", String(rx));
+        r.setAttribute("pathLength", "100");
+        return r;
+      };
+
+      const glowRect = mkRect("border-tracer-glow");
+      const coreRect = mkRect("border-tracer-core");
+      svg.appendChild(glowRect);
+      svg.appendChild(coreRect);
+      elBorderTracerLayer.appendChild(svg);
+
+      let cleaned = false;
+      let rafId = null;
+
+      function cleanup() {
+        if (cleaned) return;
+        cleaned = true;
+        if (rafId !== null) cancelAnimationFrame(rafId);
+        svg.remove();
+      }
+
+      function track() {
+        if (cleaned) return;
+        if (!target.isConnected) {
+          cleanup();
+          return;
+        }
+        const rect = target.getBoundingClientRect();
+        svg.style.transform = `translate3d(${Math.round(rect.left - pad)}px, ${Math.round(rect.top - pad)}px, 0)`;
+        rafId = requestAnimationFrame(track);
+      }
+
+      rafId = requestAnimationFrame(track);
+      coreRect.addEventListener("animationend", cleanup, { once: true });
+      setTimeout(cleanup, 580);
+
+      scheduleNext(1500 + Math.random() * 1400);
+    }
+
+    function scheduleNext(delayMs) {
+      if (timerId !== null) clearTimeout(timerId);
+      timerId = setTimeout(launchTrace, delayMs);
+    }
+
+    scheduleNext(1300);
+  }
+
+  /* ========================================================================
+     3. Helpers & Preferences
      ======================================================================== */
   function escapeHtml(str) {
     return String(str)
@@ -293,7 +603,7 @@
     elStatusMsg.textContent = msg;
   }
 
-  async function copyText(text, label) {
+  async function copyText(text, label, buttonEl) {
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(text);
@@ -308,6 +618,13 @@
         document.body.removeChild(ta);
       }
       setStatus(`Copied ${label}: ${text}`);
+      if (buttonEl) {
+        const orig = buttonEl.textContent;
+        buttonEl.textContent = "Copied";
+        setTimeout(() => {
+          buttonEl.textContent = orig;
+        }, 1200);
+      }
     } catch {
       setStatus(`Copy failed — ${text}`);
     }
@@ -318,36 +635,37 @@
     document.body.classList.toggle("crt-on", state.crtOn);
     document.body.classList.toggle("crt-off", !state.crtOn);
     elBtnCrt.setAttribute("aria-pressed", String(state.crtOn));
-    elBtnCrt.textContent = state.crtOn ? "CRT: ON" : "CRT: OFF";
+    elBtnCrt.textContent = state.crtOn ? "Scanlines On" : "Scanlines Off";
     try {
       localStorage.setItem(STORAGE_KEYS.crt, state.crtOn ? "1" : "0");
     } catch {
-      /* ignore storage errors */
+      /* ignore */
     }
   }
 
-  function getSubjectMeta(id) {
-    return SUBJECTS.find((s) => s.id === id) || SUBJECTS[0];
+  function setShortcutsOpen(open) {
+    elShortcutsPopover.hidden = !open;
+    elBtnShortcuts.setAttribute("aria-expanded", String(open));
   }
 
   function syncUrlHash(id) {
-    const targetHash = `#${id}`;
-    if (window.location.hash !== targetHash) {
-      history.replaceState(null, "", targetHash);
+    const next = `#${id}`;
+    if (window.location.hash !== next) {
+      history.replaceState(null, "", next);
     }
   }
 
   /* ========================================================================
-     3. Left Rail Subject Toggle Buttons
+     4. Fluid Island Navigation
      ======================================================================== */
-  function renderSubjectRail() {
+  function renderSubjectNav() {
     elSubjectButtons.innerHTML = "";
     SUBJECTS.forEach((subject) => {
-      if (subject.dividerBefore) {
-        const hr = document.createElement("hr");
-        hr.className = "rail-divider";
-        hr.setAttribute("aria-hidden", "true");
-        elSubjectButtons.appendChild(hr);
+      if (subject.sepBefore) {
+        const sep = document.createElement("span");
+        sep.className = "island-sep";
+        sep.setAttribute("aria-hidden", "true");
+        elSubjectButtons.appendChild(sep);
       }
 
       const btn = document.createElement("button");
@@ -355,25 +673,15 @@
       btn.className = "subject-btn";
       btn.dataset.subject = subject.id;
       btn.setAttribute("aria-pressed", String(state.activeSubject === subject.id));
-      btn.setAttribute("aria-controls", "buffer-content");
-      btn.title = `${subject.label} (shortcut ${subject.key} or ${subject.num})`;
-
-      btn.innerHTML =
-        `<span class="subject-btn-label">` +
-        `<span class="subject-led" aria-hidden="true"></span>` +
-        `<span>${escapeHtml(subject.label)}</span>` +
-        `</span>` +
-        `<span class="subject-btn-key" aria-hidden="true">${escapeHtml(subject.key)}</span>`;
-
-      btn.addEventListener("click", () => {
-        selectSubject(subject.id, true);
-      });
-
+      btn.setAttribute("aria-controls", "stage-content");
+      btn.title = `${subject.label} (${subject.num} or ${subject.key})`;
+      btn.textContent = subject.label;
+      btn.addEventListener("click", () => selectSubject(subject.id, true));
       elSubjectButtons.appendChild(btn);
     });
   }
 
-  function selectSubject(id, updateMsg) {
+  function selectSubject(id, announce) {
     if (!SUBJECTS.some((s) => s.id === id)) return;
     state.activeSubject = id;
     state.cursorIndex = 0;
@@ -384,72 +692,79 @@
       /* ignore */
     }
     syncUrlHash(id);
-
-    renderSubjectRail();
+    renderSubjectNav();
     renderSubtoggleBar();
-    renderBuffer();
+    renderStage(true);
 
-    const meta = getSubjectMeta(id);
-    if (updateMsg) {
-      setStatus(`Opened ${meta.file}`);
+    if (announce) {
+      const label = SUBJECTS.find((s) => s.id === id)?.label || id;
+      setStatus(`Viewing ${label}`);
     }
   }
 
   /* ========================================================================
-     4. Sub-Subject Toggle Bar (inside buffer header per section)
+     5. Contextual Sub-Subject Toggle Bar
      ======================================================================== */
+  function makeChip(label, count, pressed, onClick) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip-toggle";
+    btn.setAttribute("aria-pressed", String(pressed));
+    btn.innerHTML =
+      `<span>${escapeHtml(label)}</span>` +
+      (count !== null ? `<span class="chip-count">${count}</span>` : "");
+    btn.addEventListener("click", onClick);
+    return btn;
+  }
+
   function renderSubtoggleBar() {
     elSubtoggleBar.innerHTML = "";
     const subject = state.activeSubject;
 
     if (subject === "experience") {
       elSubtoggleBar.hidden = false;
-      const lbl = makeSubLabel("TOGGLE ROLE:");
+      const lbl = document.createElement("span");
+      lbl.className = "subtoggle-label";
+      lbl.textContent = "Filter";
       elSubtoggleBar.appendChild(lbl);
 
-      const filters = [
+      [
         { id: "all", label: "All", count: RESUME.experience.length },
         { id: "pinehill", label: "Pinehill", count: RESUME.experience.filter((e) => e.group === "pinehill").length },
         { id: "siber", label: "Siber Expert", count: RESUME.experience.filter((e) => e.group === "siber").length }
-      ];
-
-      filters.forEach((f) => {
-        const chip = makeChipToggle(
-          f.label,
-          f.count,
-          state.expFilter === f.id,
-          () => {
+      ].forEach((f) => {
+        elSubtoggleBar.appendChild(
+          makeChip(f.label, f.count, state.expFilter === f.id, () => {
             state.expFilter = f.id;
             state.cursorIndex = 0;
             renderSubtoggleBar();
-            renderBuffer();
+            renderStage(false);
             setStatus(`Filtered experience: ${f.label}`);
-          }
+          })
         );
-        elSubtoggleBar.appendChild(chip);
       });
 
       const allOpen = RESUME.experience.every((e) => state.expandedExp[e.id]);
-      const toggleAllBtn = document.createElement("button");
-      toggleAllBtn.type = "button";
-      toggleAllBtn.className = "chip-toggle subtoggle-action";
-      toggleAllBtn.textContent = allOpen ? "Collapse All" : "Expand All";
-      toggleAllBtn.addEventListener("click", () => {
+      const bulk = makeChip(allOpen ? "Collapse All" : "Expand All", null, false, () => {
         const next = !allOpen;
         RESUME.experience.forEach((e) => {
           state.expandedExp[e.id] = next;
         });
         renderSubtoggleBar();
-        renderBuffer();
+        renderStage(false);
         setStatus(next ? "Expanded all roles" : "Collapsed all roles");
       });
-      elSubtoggleBar.appendChild(toggleAllBtn);
+      bulk.classList.add("subtoggle-action");
+      elSubtoggleBar.appendChild(bulk);
       return;
     }
 
     if (subject === "certifications") {
       elSubtoggleBar.hidden = false;
-      elSubtoggleBar.appendChild(makeSubLabel("SUBJECT:"));
+      const lbl = document.createElement("span");
+      lbl.className = "subtoggle-label";
+      lbl.textContent = "Subject";
+      elSubtoggleBar.appendChild(lbl);
 
       RESUME.certCategories.forEach((cat) => {
         const count =
@@ -457,236 +772,181 @@
             ? RESUME.certifications.length
             : RESUME.certifications.filter((c) => c.category === cat.id).length;
 
-        const chip = makeChipToggle(
-          cat.label,
-          count,
-          state.certFilter === cat.id,
-          () => {
+        elSubtoggleBar.appendChild(
+          makeChip(cat.label, count, state.certFilter === cat.id, () => {
             state.certFilter = cat.id;
             state.cursorIndex = 0;
             renderSubtoggleBar();
-            renderBuffer();
+            renderStage(false);
             setStatus(`Showing ${count} ${cat.label.toLowerCase()} certification${count === 1 ? "" : "s"}`);
-          }
+          })
         );
-        elSubtoggleBar.appendChild(chip);
       });
       return;
     }
 
     if (subject === "skills") {
       elSubtoggleBar.hidden = false;
-      elSubtoggleBar.appendChild(makeSubLabel("TOGGLE GROUP:"));
+      const lbl = document.createElement("span");
+      lbl.className = "subtoggle-label";
+      lbl.textContent = "Groups";
+      elSubtoggleBar.appendChild(lbl);
 
       RESUME.skills.forEach((group) => {
         const active = Boolean(state.activeSkillGroups[group.id]);
-        const chip = makeChipToggle(
-          group.name,
-          group.items.length,
-          active,
-          () => {
+        elSubtoggleBar.appendChild(
+          makeChip(group.name, group.items.length, active, () => {
             state.activeSkillGroups[group.id] = !active;
             state.cursorIndex = 0;
             renderSubtoggleBar();
-            renderBuffer();
-            const label = state.activeSkillGroups[group.id] ? "Shown" : "Hidden";
-            setStatus(`${label}: ${group.name}`);
-          }
+            renderStage(false);
+            setStatus(`${!active ? "Shown" : "Hidden"}: ${group.name}`);
+          })
         );
-        elSubtoggleBar.appendChild(chip);
       });
 
-      const showAllBtn = document.createElement("button");
-      showAllBtn.type = "button";
-      showAllBtn.className = "chip-toggle subtoggle-action";
-      showAllBtn.textContent = "Reset All";
-      showAllBtn.addEventListener("click", () => {
-        RESUME.skills.forEach((g) => {
-          state.activeSkillGroups[g.id] = true;
-        });
+      const reset = makeChip("Reset All", null, false, () => {
+        RESUME.skills.forEach((g) => (state.activeSkillGroups[g.id] = true));
         renderSubtoggleBar();
-        renderBuffer();
+        renderStage(false);
         setStatus("All skill groups enabled");
       });
-      elSubtoggleBar.appendChild(showAllBtn);
+      reset.classList.add("subtoggle-action");
+      elSubtoggleBar.appendChild(reset);
       return;
     }
 
     elSubtoggleBar.hidden = true;
   }
 
-  function makeSubLabel(text) {
-    const span = document.createElement("span");
-    span.className = "subtoggle-label";
-    span.textContent = text;
-    return span;
-  }
-
-  function makeChipToggle(label, count, pressed, onClick) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "chip-toggle";
-    btn.setAttribute("aria-pressed", String(pressed));
-    btn.innerHTML =
-      `<span>${escapeHtml(label)}</span>` +
-      `<span class="chip-toggle-count">(${count})</span>`;
-    btn.addEventListener("click", onClick);
-    return btn;
-  }
-
   /* ========================================================================
-     5. Buffer Line Builder Helpers
+     6. Content Section Renderers
      ======================================================================== */
-  function makeLine(innerHtml, options = {}) {
-    const row = document.createElement("div");
-    row.className = "buf-line";
-    if (options.blank) row.classList.add("is-blank");
-    if (options.interactive) row.classList.add("is-interactive");
+  function createSummaryBlock(showJumps) {
+    const wrap = document.createDocumentFragment();
+    const lead = document.createElement("p");
+    lead.className = "summary-lead";
+    lead.textContent = RESUME.summaryLead;
+    wrap.appendChild(lead);
 
-    const body = document.createElement("div");
-    body.className = "buf-body";
-    body.innerHTML = innerHtml;
-    row.appendChild(body);
-    return row;
-  }
-
-  function appendHeading(frag, title) {
-    frag.appendChild(
-      makeLine(
-        `<span class="buf-heading"><span class="buf-heading-hash">##</span><span>${escapeHtml(title)}</span></span>`
-      )
-    );
-  }
-
-  function appendBlank(frag) {
-    frag.appendChild(makeLine("", { blank: true }));
-  }
-
-  function appendSummaryLines(frag, includeJumpButtons) {
-    RESUME.summaryParagraphs.forEach((line) => {
-      frag.appendChild(makeLine(escapeHtml(line)));
+    const grid = document.createElement("div");
+    grid.className = "metrics-grid";
+    RESUME.highlights.forEach((h) => {
+      const card = document.createElement("div");
+      card.className = "metric-card focusable-item";
+      card.innerHTML =
+        `<span class="metric-value">${escapeHtml(h.value)}</span>` +
+        `<span class="metric-label">${escapeHtml(h.label)}</span>`;
+      grid.appendChild(card);
     });
+    wrap.appendChild(grid);
 
-    appendBlank(frag);
-    frag.appendChild(makeLine(`<span class="buf-strong">A brief summary of my work:</span>`));
-    appendBlank(frag);
+    if (showJumps) {
+      const lbl = document.createElement("p");
+      lbl.className = "section-label";
+      lbl.textContent = "Explore sections";
+      wrap.appendChild(lbl);
 
-    RESUME.highlights.forEach((item) => {
-      frag.appendChild(
-        makeLine(
-          `<span class="buf-bullet"><span><span class="buf-metric">${escapeHtml(item.value)}</span> ${escapeHtml(item.text)}</span></span>`
-        )
-      );
-    });
-
-    if (includeJumpButtons) {
-      appendBlank(frag);
-      frag.appendChild(makeLine(`<span class="buf-comment">// Jump directly to a subject:</span>`));
-      const row = makeLine(
-        `<div class="buf-actions">` +
-        `<button type="button" class="pixel-btn" data-jump="experience">[2] Experience</button>` +
-        `<button type="button" class="pixel-btn" data-jump="education">[3] Education</button>` +
-        `<button type="button" class="pixel-btn" data-jump="certifications">[4] Certifications</button>` +
-        `<button type="button" class="pixel-btn" data-jump="skills">[5] Skills</button>` +
-        `<button type="button" class="pixel-btn" data-jump="contact">[6] Contact</button>` +
-        `</div>`
-      );
-      row.querySelectorAll("[data-jump]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          selectSubject(btn.getAttribute("data-jump"), true);
-        });
+      const row = document.createElement("div");
+      row.className = "jump-row";
+      [
+        { id: "experience", label: "Experience" },
+        { id: "education", label: "Education" },
+        { id: "certifications", label: "Certifications" },
+        { id: "skills", label: "Skills" },
+        { id: "contact", label: "Contact" }
+      ].forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip-toggle";
+        btn.textContent = item.label;
+        btn.addEventListener("click", () => selectSubject(item.id, true));
+        row.appendChild(btn);
       });
-      frag.appendChild(row);
+      wrap.appendChild(row);
     }
+
+    return wrap;
   }
 
-  function appendExperienceLines(frag, ignoreFilter) {
-    appendHeading(frag, "EXPERIENCE");
+  function createExperienceBlock(ignoreFilter) {
+    const wrap = document.createDocumentFragment();
     const roles = ignoreFilter || state.expFilter === "all"
       ? RESUME.experience
       : RESUME.experience.filter((e) => e.group === state.expFilter);
 
-    roles.forEach((exp, idx) => {
-      if (idx > 0) appendBlank(frag);
-
+    roles.forEach((exp) => {
       const isExpanded = Boolean(state.expandedExp[exp.id]);
-      const caret = isExpanded ? "[-]" : "[+]";
-      const headerRow = makeLine(
-        `<button type="button" class="buf-toggle-btn" aria-expanded="${isExpanded}" data-exp-id="${exp.id}">` +
-        `<span class="buf-toggle-left">` +
-        `<span class="buf-caret">${caret}</span>` +
-        `<span class="buf-toggle-title">${escapeHtml(exp.role)}</span>` +
+      const card = document.createElement("article");
+      card.className = "entry-card focusable-item";
+
+      card.innerHTML =
+        `<button type="button" class="entry-trigger" aria-expanded="${isExpanded}" data-exp-id="${exp.id}">` +
+        `<span class="entry-title-wrap">` +
+        `<span class="entry-title">${escapeHtml(exp.role)}</span>` +
+        `<span class="entry-sub">${escapeHtml(exp.company)} · ${escapeHtml(exp.location)}</span>` +
         `</span>` +
-        `<span class="buf-toggle-meta">${escapeHtml(exp.period)}</span>` +
-        `</button>`,
-        { interactive: true }
-      );
-      const toggleBtn = headerRow.querySelector("button");
-      toggleBtn.addEventListener("click", () => {
+        `<span class="entry-right">` +
+        `<span class="entry-meta">${escapeHtml(exp.period)}</span>` +
+        `<span class="entry-chevron" aria-hidden="true">+</span>` +
+        `</span>` +
+        `</button>` +
+        (isExpanded
+          ? `<div class="entry-body"><ul class="entry-list">${exp.bullets.map((b) => `<li><span>${escapeHtml(b)}</span></li>`).join("")}</ul></div>`
+          : "");
+
+      card.querySelector(".entry-trigger").addEventListener("click", () => {
         state.expandedExp[exp.id] = !isExpanded;
         renderSubtoggleBar();
-        renderBuffer();
+        renderStage(false);
         setStatus(`${!isExpanded ? "Expanded" : "Collapsed"}: ${exp.shortLabel}`);
       });
-      frag.appendChild(headerRow);
 
-      if (isExpanded) {
-        frag.appendChild(
-          makeLine(
-            `<span class="buf-role-company">${escapeHtml(exp.company)} · ${escapeHtml(exp.location)}</span>`
-          )
-        );
-        exp.bullets.forEach((bullet) => {
-          frag.appendChild(
-            makeLine(`<span class="buf-bullet"><span>${escapeHtml(bullet)}</span></span>`)
-          );
-        });
-      }
+      wrap.appendChild(card);
     });
+
+    return wrap;
   }
 
-  function appendEducationLines(frag) {
-    appendHeading(frag, "EDUCATION");
+  function createEducationBlock() {
+    const wrap = document.createDocumentFragment();
     const ed = RESUME.education;
     const isExpanded = state.eduExpanded;
-    const caret = isExpanded ? "[-]" : "[+]";
+    const card = document.createElement("article");
+    card.className = "entry-card focusable-item";
 
-    const headRow = makeLine(
-      `<button type="button" class="buf-toggle-btn" aria-expanded="${isExpanded}">` +
-      `<span class="buf-toggle-left">` +
-      `<span class="buf-caret">${caret}</span>` +
-      `<span class="buf-toggle-title">${escapeHtml(ed.degree)}</span>` +
+    card.innerHTML =
+      `<button type="button" class="entry-trigger" aria-expanded="${isExpanded}">` +
+      `<span class="entry-title-wrap">` +
+      `<span class="entry-title">${escapeHtml(ed.degree)}</span>` +
+      `<span class="entry-sub">${escapeHtml(ed.institution)} · ${escapeHtml(ed.location)}</span>` +
       `</span>` +
-      `<span class="buf-toggle-meta">${escapeHtml(ed.year)} · GPA ${escapeHtml(ed.gpa)}</span>` +
-      `</button>`,
-      { interactive: true }
-    );
-    headRow.querySelector("button").addEventListener("click", () => {
+      `<span class="entry-right">` +
+      `<span class="entry-meta">${escapeHtml(ed.year)} · GPA ${escapeHtml(ed.gpa)}</span>` +
+      `<span class="entry-chevron" aria-hidden="true">+</span>` +
+      `</span>` +
+      `</button>` +
+      (isExpanded
+        ? `<div class="entry-body"><div class="detail-grid">` +
+          `<div class="detail-item"><span class="detail-key">Institution</span><span class="detail-val">${escapeHtml(ed.institution)}</span></div>` +
+          `<div class="detail-item"><span class="detail-key">Location</span><span class="detail-val">${escapeHtml(ed.location)}</span></div>` +
+          `<div class="detail-item"><span class="detail-key">Start Year</span><span class="detail-val">${escapeHtml(ed.year)}</span></div>` +
+          `<div class="detail-item"><span class="detail-key">GPA</span><span class="detail-val">${escapeHtml(ed.gpa)}</span></div>` +
+          `</div></div>`
+        : "");
+
+    card.querySelector(".entry-trigger").addEventListener("click", () => {
       state.eduExpanded = !state.eduExpanded;
-      renderBuffer();
+      renderStage(false);
       setStatus(state.eduExpanded ? "Expanded education details" : "Collapsed education details");
     });
-    frag.appendChild(headRow);
 
-    if (isExpanded) {
-      appendBlank(frag);
-      frag.appendChild(
-        makeLine(`<span class="buf-bullet"><span><span class="buf-strong">Institution:</span> ${escapeHtml(ed.institution)}</span></span>`)
-      );
-      frag.appendChild(
-        makeLine(`<span class="buf-bullet"><span><span class="buf-strong">Location:</span> ${escapeHtml(ed.location)}</span></span>`)
-      );
-      frag.appendChild(
-        makeLine(`<span class="buf-bullet"><span><span class="buf-strong">Start Year:</span> ${escapeHtml(ed.year)}</span></span>`)
-      );
-      frag.appendChild(
-        makeLine(`<span class="buf-bullet"><span><span class="buf-strong">GPA:</span> ${escapeHtml(ed.gpa)}</span></span>`)
-      );
-    }
+    wrap.appendChild(card);
+    return wrap;
   }
 
-  function appendCertificationsLines(frag, ignoreFilter) {
-    appendHeading(frag, "CERTIFICATIONS");
+  function createCertificationsBlock(ignoreFilter) {
+    const wrap = document.createDocumentFragment();
     const list = ignoreFilter || state.certFilter === "all"
       ? RESUME.certifications
       : RESUME.certifications.filter((c) => c.category === state.certFilter);
@@ -699,216 +959,214 @@
 
     list.forEach((cert) => {
       const expanded = Boolean(state.expandedCerts[cert.id]);
-      const caret = expanded ? "[-]" : "[+]";
+      const card = document.createElement("article");
+      card.className = "entry-card cert-card focusable-item";
 
-      const row = makeLine(
-        `<button type="button" class="buf-toggle-btn" aria-expanded="${expanded}">` +
-        `<span class="cert-row">` +
-        `<span class="buf-toggle-left">` +
-        `<span class="buf-caret">${caret}</span>` +
-        `<span class="buf-toggle-title">${escapeHtml(cert.title)}</span>` +
+      card.innerHTML =
+        `<button type="button" class="entry-trigger" aria-expanded="${expanded}">` +
+        `<span class="entry-title-wrap">` +
+        `<span class="entry-title">${escapeHtml(cert.title)}</span>` +
+        `<span class="entry-sub">${escapeHtml(cert.issuer)}</span>` +
         `</span>` +
-        `<span class="cert-tag">${escapeHtml(catLabelMap[cert.category])} · ${escapeHtml(cert.year)}</span>` +
+        `<span class="entry-right">` +
+        `<span class="entry-meta">${escapeHtml(catLabelMap[cert.category])} · ${escapeHtml(cert.year)}</span>` +
+        `<span class="entry-chevron" aria-hidden="true">+</span>` +
         `</span>` +
-        `</button>`,
-        { interactive: true }
-      );
-      row.querySelector("button").addEventListener("click", () => {
+        `</button>` +
+        (expanded
+          ? `<div class="entry-body"><div class="detail-grid">` +
+            `<div class="detail-item"><span class="detail-key">Issuer</span><span class="detail-val">${escapeHtml(cert.issuer)}</span></div>` +
+            `<div class="detail-item"><span class="detail-key">Subject Area</span><span class="detail-val">${escapeHtml(catLabelMap[cert.category])}</span></div>` +
+            `<div class="detail-item"><span class="detail-key">Year</span><span class="detail-val">${escapeHtml(cert.year)}</span></div>` +
+            `</div></div>`
+          : "");
+
+      card.querySelector(".entry-trigger").addEventListener("click", () => {
         state.expandedCerts[cert.id] = !expanded;
-        renderBuffer();
+        renderStage(false);
         setStatus(`${!expanded ? "Opened" : "Closed"} ${cert.title}`);
       });
-      frag.appendChild(row);
 
-      if (expanded) {
-        frag.appendChild(
-          makeLine(
-            `<span class="cert-detail">Issuer: <span class="buf-strong">${escapeHtml(cert.issuer)}</span> · Subject: ${escapeHtml(catLabelMap[cert.category])} · Year: ${escapeHtml(cert.year)}</span>`
-          )
-        );
-      } else {
-        frag.appendChild(
-          makeLine(
-            `<span class="cert-detail">${escapeHtml(cert.issuer)}</span>`
-          )
-        );
-      }
+      wrap.appendChild(card);
     });
+
+    return wrap;
   }
 
-  function appendSkillsLines(frag, ignoreToggles) {
-    appendHeading(frag, "SKILLS");
-    const activeGroups = ignoreToggles
+  function createSkillsBlock(ignoreToggles) {
+    const wrap = document.createDocumentFragment();
+    const groups = ignoreToggles
       ? RESUME.skills
       : RESUME.skills.filter((g) => state.activeSkillGroups[g.id]);
 
-    if (activeGroups.length === 0) {
-      frag.appendChild(
-        makeLine(`<span class="buf-muted">All skill groups are toggled off. Click a group above or Reset All.</span>`)
-      );
-      return;
+    if (!groups.length) {
+      const empty = document.createElement("p");
+      empty.className = "empty-note";
+      empty.textContent = "All skill groups are hidden. Select a group above or click Reset All.";
+      wrap.appendChild(empty);
+      return wrap;
     }
 
-    activeGroups.forEach((group, idx) => {
-      if (idx > 0) appendBlank(frag);
-
-      const headerRow = makeLine(
-        `<span class="buf-bullet"><span class="buf-strong">${escapeHtml(group.name)} <span class="buf-muted">(${group.items.length})</span></span></span>`
-      );
-      frag.appendChild(headerRow);
-
-      const tagsHtml = group.items
-        .map((item) => `<span class="skill-tag">${escapeHtml(item)}</span>`)
-        .join("");
-      frag.appendChild(makeLine(`<div class="skill-tags">${tagsHtml}</div>`));
+    groups.forEach((group) => {
+      const box = document.createElement("section");
+      box.className = "skill-group focusable-item";
+      box.innerHTML =
+        `<div class="skill-group-head">` +
+        `<span class="skill-group-title">${escapeHtml(group.name)}</span>` +
+        `<span class="skill-group-count">${group.items.length} skills</span>` +
+        `</div>` +
+        `<div class="skill-tags">${group.items.map((item) => `<span class="skill-tag">${escapeHtml(item)}</span>`).join("")}</div>`;
+      wrap.appendChild(box);
     });
+
+    return wrap;
   }
 
-  function appendContactLines(frag) {
-    appendHeading(frag, "CONTACT");
+  function createContactBlock() {
+    const wrap = document.createDocumentFragment();
+    const list = document.createElement("div");
+    list.className = "contact-list";
 
-    frag.appendChild(
-      makeLine(
-        `<div class="kv-row">` +
-        `<span class="kv-key">Location</span>` +
-        `<span class="kv-val">${escapeHtml(RESUME.location)}</span>` +
-        `<span></span>` +
-        `</div>`
-      )
-    );
+    const rows = [
+      { key: "Location", val: RESUME.location, href: null, copy: null },
+      { key: "Email", val: RESUME.email, href: `mailto:${RESUME.email}`, copy: "email" },
+      { key: "Phone", val: RESUME.phone, href: `tel:${RESUME.phone}`, copy: "phone" },
+      { key: "LinkedIn", val: RESUME.linkedinDisplay, href: RESUME.linkedinUrl, external: true, copy: null },
+      { key: "Portfolio", val: RESUME.portfolioDisplay, href: RESUME.portfolioUrl, external: true, copy: null }
+    ];
 
-    const emailRow = makeLine(
-      `<div class="kv-row">` +
-      `<span class="kv-key">Email</span>` +
-      `<a class="kv-val buf-link" href="mailto:${escapeHtml(RESUME.email)}">${escapeHtml(RESUME.email)}</a>` +
-      `<button type="button" class="mini-copy-btn" data-copy="${escapeHtml(RESUME.email)}" data-copy-label="email">Copy</button>` +
-      `</div>`
-    );
-    frag.appendChild(emailRow);
-
-    const phoneRow = makeLine(
-      `<div class="kv-row">` +
-      `<span class="kv-key">Phone</span>` +
-      `<a class="kv-val buf-link" href="tel:${escapeHtml(RESUME.phone)}">${escapeHtml(RESUME.phone)}</a>` +
-      `<button type="button" class="mini-copy-btn" data-copy="${escapeHtml(RESUME.phone)}" data-copy-label="phone">Copy</button>` +
-      `</div>`
-    );
-    frag.appendChild(phoneRow);
-
-    frag.appendChild(
-      makeLine(
-        `<div class="kv-row">` +
-        `<span class="kv-key">LinkedIn</span>` +
-        `<a class="kv-val buf-link" href="${escapeHtml(RESUME.linkedinUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(RESUME.linkedinDisplay)}</a>` +
-        `<span></span>` +
-        `</div>`
-      )
-    );
-
-    frag.appendChild(
-      makeLine(
-        `<div class="kv-row">` +
-        `<span class="kv-key">Portfolio</span>` +
-        `<a class="kv-val buf-link" href="${escapeHtml(RESUME.portfolioUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(RESUME.portfolioDisplay)}</a>` +
-        `<span></span>` +
-        `</div>`
-      )
-    );
-
-    appendBlank(frag);
-    const actionsRow = makeLine(
-      `<div class="buf-actions">` +
-      `<a class="pixel-btn" href="mailto:${escapeHtml(RESUME.email)}">Send Email</a>` +
-      `<button type="button" class="pixel-btn" id="btn-buffer-copy-email">Copy Email</button>` +
-      `<button type="button" class="pixel-btn" id="btn-buffer-print">Print CV</button>` +
-      `</div>`
-    );
-    frag.appendChild(actionsRow);
-
-    frag.querySelectorAll("[data-copy]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        copyText(btn.getAttribute("data-copy"), btn.getAttribute("data-copy-label"));
-      });
+    rows.forEach((r) => {
+      const row = document.createElement("div");
+      row.className = "contact-row focusable-item";
+      const valHtml = r.href
+        ? `<a class="contact-val" href="${escapeHtml(r.href)}"${r.external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${escapeHtml(r.val)}</a>`
+        : `<span class="contact-val">${escapeHtml(r.val)}</span>`;
+      const btnHtml = r.copy
+        ? `<button type="button" class="micro-pill" data-copy="${escapeHtml(r.val)}" data-copy-label="${escapeHtml(r.copy)}">Copy</button>`
+        : "";
+      row.innerHTML = `<div class="contact-info"><span class="contact-key">${escapeHtml(r.key)}</span>${valHtml}</div>${btnHtml}`;
+      const copyBtn = row.querySelector("[data-copy]");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => copyText(r.val, r.copy, copyBtn));
+      }
+      list.appendChild(row);
     });
 
-    const copyBtn = actionsRow.querySelector("#btn-buffer-copy-email");
-    if (copyBtn) {
-      copyBtn.addEventListener("click", () => copyText(RESUME.email, "email"));
-    }
-    const printBtn = actionsRow.querySelector("#btn-buffer-print");
-    if (printBtn) {
-      printBtn.addEventListener("click", () => window.print());
-    }
+    wrap.appendChild(list);
+
+    const ctas = document.createElement("div");
+    ctas.className = "cta-row";
+    ctas.innerHTML =
+      `<a class="btn-island btn-primary" href="mailto:${escapeHtml(RESUME.email)}">` +
+      `<span>Send Email</span>` +
+      `<span class="btn-icon-circle">${LINE_ICONS["arrow-up-right"]}</span>` +
+      `</a>` +
+      `<button type="button" class="btn-island" id="btn-stage-print">` +
+      `<span>Print Resume</span>` +
+      `<span class="btn-icon-circle">${LINE_ICONS["arrow-up-right"]}</span>` +
+      `</button>`;
+    ctas.querySelector("#btn-stage-print").addEventListener("click", () => window.print());
+    wrap.appendChild(ctas);
+
+    return wrap;
+  }
+
+  function addSectionLabel(frag, title) {
+    const div = document.createElement("div");
+    div.className = "all-divider";
+    frag.appendChild(div);
+    const lbl = document.createElement("p");
+    lbl.className = "section-label";
+    lbl.textContent = title;
+    frag.appendChild(lbl);
   }
 
   /* ========================================================================
-     6. Main Buffer Renderer + Cursor Sync
+     7. Stage Renderer & Cursor Sync
      ======================================================================== */
-  function renderBuffer() {
-    const meta = getSubjectMeta(state.activeSubject);
-    elBufferCmd.textContent = `cat ${meta.file}`;
-    elStatusFile.textContent = meta.file;
-
+  function renderStage(animate) {
+    const subject = state.activeSubject;
     const frag = document.createDocumentFragment();
 
-    if (state.activeSubject === "summary") {
-      appendSummaryLines(frag, true);
-    } else if (state.activeSubject === "experience") {
-      appendExperienceLines(frag, false);
-    } else if (state.activeSubject === "education") {
-      appendEducationLines(frag);
-    } else if (state.activeSubject === "certifications") {
-      appendCertificationsLines(frag, false);
-    } else if (state.activeSubject === "skills") {
-      appendSkillsLines(frag, false);
-    } else if (state.activeSubject === "contact") {
-      appendContactLines(frag);
-    } else if (state.activeSubject === "all") {
-      appendHeading(frag, "SUMMARY");
-      appendSummaryLines(frag, false);
-      appendBlank(frag);
-      appendExperienceLines(frag, true);
-      appendBlank(frag);
-      appendEducationLines(frag);
-      appendBlank(frag);
-      appendCertificationsLines(frag, true);
-      appendBlank(frag);
-      appendSkillsLines(frag, true);
-      appendBlank(frag);
-      appendContactLines(frag);
+    if (subject === "summary") {
+      elStageHeading.textContent = "Summary";
+      elStageMeta.textContent = `${RESUME.highlights.length} highlights`;
+      frag.appendChild(createSummaryBlock(true));
+    } else if (subject === "experience") {
+      const count = state.expFilter === "all"
+        ? RESUME.experience.length
+        : RESUME.experience.filter((e) => e.group === state.expFilter).length;
+      elStageHeading.textContent = "Experience";
+      elStageMeta.textContent = `${count} role${count === 1 ? "" : "s"}`;
+      frag.appendChild(createExperienceBlock(false));
+    } else if (subject === "education") {
+      elStageHeading.textContent = "Education";
+      elStageMeta.textContent = `GPA ${RESUME.education.gpa}`;
+      frag.appendChild(createEducationBlock());
+    } else if (subject === "certifications") {
+      const count = state.certFilter === "all"
+        ? RESUME.certifications.length
+        : RESUME.certifications.filter((c) => c.category === state.certFilter).length;
+      elStageHeading.textContent = "Certifications";
+      elStageMeta.textContent = `${count} credential${count === 1 ? "" : "s"}`;
+      frag.appendChild(createCertificationsBlock(false));
+    } else if (subject === "skills") {
+      const shown = RESUME.skills
+        .filter((g) => state.activeSkillGroups[g.id])
+        .reduce((sum, g) => sum + g.items.length, 0);
+      elStageHeading.textContent = "Skills";
+      elStageMeta.textContent = `${shown} skills shown`;
+      frag.appendChild(createSkillsBlock(false));
+    } else if (subject === "contact") {
+      elStageHeading.textContent = "Contact";
+      elStageMeta.textContent = RESUME.location;
+      frag.appendChild(createContactBlock());
+    } else if (subject === "all") {
+      elStageHeading.textContent = "Complete Resume";
+      elStageMeta.textContent = "All subjects";
+      frag.appendChild(createSummaryBlock(false));
+      addSectionLabel(frag, "Experience");
+      frag.appendChild(createExperienceBlock(true));
+      addSectionLabel(frag, "Education");
+      frag.appendChild(createEducationBlock());
+      addSectionLabel(frag, "Certifications");
+      frag.appendChild(createCertificationsBlock(true));
+      addSectionLabel(frag, "Skills");
+      frag.appendChild(createSkillsBlock(true));
+      addSectionLabel(frag, "Contact");
+      frag.appendChild(createContactBlock());
     }
 
-    elBufferContent.innerHTML = "";
-    elBufferContent.appendChild(frag);
+    elStageContent.innerHTML = "";
+    elStageContent.appendChild(frag);
 
-    const lines = elBufferContent.querySelectorAll(".buf-line");
-    const total = lines.length;
-    elBufferCount.textContent = `${total} line${total === 1 ? "" : "s"}`;
+    if (animate) {
+      elStageContent.classList.remove("stage-pane-enter");
+      void elStageContent.offsetWidth;
+      elStageContent.classList.add("stage-pane-enter");
+    }
 
-    if (state.cursorIndex >= total) state.cursorIndex = Math.max(0, total - 1);
-    updateCursorLine(false);
+    updateCursor(false);
   }
 
-  function updateCursorLine(shouldScroll) {
-    const lines = Array.from(elBufferContent.querySelectorAll(".buf-line"));
-    if (!lines.length) {
-      elStatusPos.textContent = "Ln 0/0";
+  function updateCursor(shouldScroll) {
+    const items = Array.from(elStageContent.querySelectorAll(".focusable-item"));
+    if (!items.length) {
+      elStatusPos.textContent = "0/0";
       return;
     }
-
-    state.cursorIndex = Math.max(0, Math.min(state.cursorIndex, lines.length - 1));
-    lines.forEach((line, i) => {
-      line.classList.toggle("is-cursor", i === state.cursorIndex);
+    state.cursorIndex = Math.max(0, Math.min(state.cursorIndex, items.length - 1));
+    items.forEach((el, idx) => {
+      el.classList.toggle("is-cursor", idx === state.cursorIndex);
     });
-    elStatusPos.textContent = `Ln ${state.cursorIndex + 1}/${lines.length}`;
-
+    elStatusPos.textContent = `${state.cursorIndex + 1}/${items.length}`;
     if (shouldScroll) {
-      lines[state.cursorIndex].scrollIntoView({ block: "nearest" });
+      items[state.cursorIndex].scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
   }
 
   /* ========================================================================
-     7. Printable Resume HTML
+     8. Printable Resume HTML
      ======================================================================== */
   function buildPrintResume() {
     const expHtml = RESUME.experience
@@ -942,7 +1200,7 @@
   }
 
   /* ========================================================================
-     8. Vim-Style Keyboard Chord Engine (matches CHSHERSH feel)
+     9. Keyboard Chord Engine (all shortcuts preserved cleanly)
      ======================================================================== */
   function clearChord() {
     state.chord = "";
@@ -950,16 +1208,14 @@
       clearTimeout(state.chordTimer);
       state.chordTimer = null;
     }
-    document.querySelectorAll(".is-chord-active").forEach((el) => {
-      el.classList.remove("is-chord-active");
-    });
+    document.querySelectorAll(".is-chord-active").forEach((el) => el.classList.remove("is-chord-active"));
   }
 
   function triggerIconChord(chord) {
     const target = document.querySelector(`[data-chord="${chord}"]`);
     if (!target) return false;
     target.classList.add("is-chord-active");
-    setTimeout(() => target.classList.remove("is-chord-active"), 220);
+    setTimeout(() => target.classList.remove("is-chord-active"), 260);
     target.click();
     return true;
   }
@@ -974,20 +1230,28 @@
 
     if (key === "escape") {
       clearChord();
+      if (!elShortcutsPopover.hidden) {
+        setShortcutsOpen(false);
+        return;
+      }
       state.expFilter = "all";
       state.certFilter = "all";
       RESUME.skills.forEach((g) => (state.activeSkillGroups[g.id] = true));
       renderSubtoggleBar();
-      renderBuffer();
+      renderStage(false);
       setStatus("Filters cleared");
       return;
     }
 
-    // Handle active `g` chord sequences (`gs`, `ge`, `gd`, `gc`, `gk`, `gx`, `ga`, `gge`, `ggp`, `ggl`, `ggw`, `ggc`)
+    if (event.key === "?") {
+      setShortcutsOpen(elShortcutsPopover.hidden);
+      return;
+    }
+
     if (state.chord === "g") {
       if (key === "g") {
         state.chord = "gg";
-        setStatus("gg- (e:email p:phone l:linkedin w:web c:copy)");
+        setStatus("gg- (e:email p:call l:linkedin w:web c:copy)");
         clearTimeout(state.chordTimer);
         state.chordTimer = setTimeout(clearChord, 1600);
         return;
@@ -1002,11 +1266,9 @@
     }
 
     if (state.chord === "gg") {
-      const fullChord = `gg${key}`;
+      const full = `gg${key}`;
       clearChord();
-      if (triggerIconChord(fullChord)) {
-        event.preventDefault();
-      }
+      if (triggerIconChord(full)) event.preventDefault();
       return;
     }
 
@@ -1018,7 +1280,6 @@
       return;
     }
 
-    // Number shortcuts 1-7
     const numMatch = SUBJECTS.find((s) => s.num === key);
     if (numMatch) {
       event.preventDefault();
@@ -1026,218 +1287,77 @@
       return;
     }
 
-    // CRT toggle shortcut
     if (key === "c") {
       setCrt(!state.crtOn);
-      setStatus(`CRT scanlines ${state.crtOn ? "enabled" : "disabled"}`);
+      setStatus(`Scanlines ${state.crtOn ? "on" : "off"}`);
       return;
     }
 
-    // Line cursor navigation inside buffer
     if (key === "j" || event.key === "ArrowDown") {
       event.preventDefault();
       state.cursorIndex += 1;
-      updateCursorLine(true);
+      updateCursor(true);
       return;
     }
+
     if (key === "k" || event.key === "ArrowUp") {
       event.preventDefault();
       state.cursorIndex -= 1;
-      updateCursorLine(true);
+      updateCursor(true);
       return;
     }
 
-    // Activate focused row (`l` or `Enter` when buffer or body has focus)
-    if (key === "l" || (event.key === "Enter" && (tag === "BODY" || event.target === elBufferContent))) {
-      const lines = elBufferContent.querySelectorAll(".buf-line");
-      const currentLine = lines[state.cursorIndex];
-      if (!currentLine) return;
-      const actionEl = currentLine.querySelector("button, a");
-      if (actionEl) {
+    if (key === "l" || (event.key === "Enter" && (tag === "BODY" || event.target === elStageContent))) {
+      const items = elStageContent.querySelectorAll(".focusable-item");
+      const current = items[state.cursorIndex];
+      if (!current) return;
+      const action = current.querySelector("button, a");
+      if (action) {
         event.preventDefault();
-        actionEl.click();
+        action.click();
       }
     }
-  }
-
-  function startRandomBorderTracer() {
-    if (!elBorderTracerLayer) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-
-    const selector = [
-      ".identity-box",
-      ".icon-box",
-      ".subject-btn",
-      ".buffer-frame",
-      ".chip-toggle",
-      ".skill-tag",
-      ".pixel-btn",
-      ".mini-copy-btn"
-    ].join(", ");
-
-    let lastTarget = null;
-    let timerId = null;
-
-    function pickCandidate() {
-      const candidates = Array.from(document.querySelectorAll(selector)).filter((el) => {
-        if (el.offsetParent === null) return false;
-        const rect = el.getBoundingClientRect();
-        return (
-          rect.width >= 20 &&
-          rect.height >= 16 &&
-          rect.bottom > 8 &&
-          rect.top < window.innerHeight - 8 &&
-          rect.right > 8 &&
-          rect.left < window.innerWidth - 8
-        );
-      });
-      if (!candidates.length) return null;
-      const pool = candidates.length > 1 ? candidates.filter((el) => el !== lastTarget) : candidates;
-      return pool[Math.floor(Math.random() * pool.length)];
-    }
-
-    function launchTrace() {
-      if (document.hidden) {
-        scheduleNext(1200);
-        return;
-      }
-
-      const target = pickCandidate();
-      if (!target) {
-        scheduleNext(1400);
-        return;
-      }
-      lastTarget = target;
-
-      const startRect = target.getBoundingClientRect();
-      const pad = 1;
-      const w = Math.max(16, Math.round(startRect.width + pad * 2));
-      const h = Math.max(14, Math.round(startRect.height + pad * 2));
-
-      // Start on a random corner/edge each time (0, -25, -50, or -75)
-      const startOffset = -[0, 25, 50, 75][Math.floor(Math.random() * 4)];
-      const endOffset = startOffset - 100;
-
-      const svgNS = "http://www.w3.org/2000/svg";
-      const svg = document.createElementNS(svgNS, "svg");
-      svg.setAttribute("class", "border-tracer-svg");
-      svg.setAttribute("width", String(w));
-      svg.setAttribute("height", String(h));
-      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-      svg.setAttribute("aria-hidden", "true");
-      svg.style.setProperty("--trace-start", String(startOffset));
-      svg.style.setProperty("--trace-end", String(endOffset));
-      svg.style.transform = `translate3d(${Math.round(startRect.left - pad)}px, ${Math.round(startRect.top - pad)}px, 0)`;
-
-      const mkRect = (cls) => {
-        const r = document.createElementNS(svgNS, "rect");
-        r.setAttribute("class", cls);
-        r.setAttribute("x", "1");
-        r.setAttribute("y", "1");
-        r.setAttribute("width", String(w - 2));
-        r.setAttribute("height", String(h - 2));
-        r.setAttribute("pathLength", "100");
-        return r;
-      };
-
-      const glowRect = mkRect("border-tracer-glow");
-      const coreRect = mkRect("border-tracer-core");
-      svg.appendChild(glowRect);
-      svg.appendChild(coreRect);
-      elBorderTracerLayer.appendChild(svg);
-
-      let cleaned = false;
-      let rafId = null;
-
-      function cleanup() {
-        if (cleaned) return;
-        cleaned = true;
-        if (rafId !== null) cancelAnimationFrame(rafId);
-        svg.remove();
-      }
-
-      // Keep tracer glued tightly to the target element during its 0.5s lap
-      function track() {
-        if (cleaned) return;
-        if (!target.isConnected) {
-          cleanup();
-          return;
-        }
-        const rect = target.getBoundingClientRect();
-        svg.style.transform = `translate3d(${Math.round(rect.left - pad)}px, ${Math.round(rect.top - pad)}px, 0)`;
-        rafId = requestAnimationFrame(track);
-      }
-
-      rafId = requestAnimationFrame(track);
-      coreRect.addEventListener("animationend", cleanup, { once: true });
-      setTimeout(cleanup, 580);
-
-      scheduleNext(1300 + Math.random() * 1400);
-    }
-
-    function scheduleNext(delayMs) {
-      if (timerId !== null) clearTimeout(timerId);
-      timerId = setTimeout(launchTrace, delayMs);
-    }
-
-    scheduleNext(700);
   }
 
   /* ========================================================================
-     9. Init
+     10. Init
      ======================================================================== */
   function init() {
-    renderPixelIcons();
+    render3dWordmark();
+    setupWordmarkParallax();
+    renderIcons();
     buildPrintResume();
 
-    // Restore CRT preference
     try {
-      const savedCrt = localStorage.getItem(STORAGE_KEYS.crt);
-      setCrt(savedCrt === "1");
+      setCrt(localStorage.getItem(STORAGE_KEYS.crt) === "1");
     } catch {
       setCrt(false);
     }
 
-    // Restore subject from hash > localStorage > default "summary"
     const hashSubject = window.location.hash.replace(/^#/, "").trim();
-    let initialSubject = "summary";
+    let initial = "summary";
     if (SUBJECTS.some((s) => s.id === hashSubject)) {
-      initialSubject = hashSubject;
+      initial = hashSubject;
     } else {
       try {
         const saved = localStorage.getItem(STORAGE_KEYS.subject);
-        if (saved && SUBJECTS.some((s) => s.id === saved)) {
-          initialSubject = saved;
-        }
+        if (saved && SUBJECTS.some((s) => s.id === saved)) initial = saved;
       } catch {
         /* ignore */
       }
     }
 
-    renderSubjectRail();
-    selectSubject(initialSubject, false);
+    renderSubjectNav();
+    selectSubject(initial, false);
 
-    // Quick copy email & Print buttons
-    elBtnQuickCopy.addEventListener("click", () => copyText(RESUME.email, "email"));
+    elBtnQuickCopy.addEventListener("click", () => copyText(RESUME.email, "email", elQuickCopyLabel));
     elBtnFooterPrint.addEventListener("click", () => window.print());
     elBtnCrt.addEventListener("click", () => {
       setCrt(!state.crtOn);
-      setStatus(`CRT scanlines ${state.crtOn ? "enabled" : "disabled"}`);
+      setStatus(`Scanlines ${state.crtOn ? "on" : "off"}`);
     });
-
-    // Click any line inside buffer to move cursor line cleanly
-    elBufferContent.addEventListener("click", (e) => {
-      const row = e.target.closest(".buf-line");
-      if (!row) return;
-      const allRows = Array.from(elBufferContent.querySelectorAll(".buf-line"));
-      const idx = allRows.indexOf(row);
-      if (idx >= 0) {
-        state.cursorIndex = idx;
-        updateCursorLine(false);
-      }
-    });
+    elBtnShortcuts.addEventListener("click", () => setShortcutsOpen(elShortcutsPopover.hidden));
+    elBtnCloseShortcuts.addEventListener("click", () => setShortcutsOpen(false));
 
     window.addEventListener("hashchange", () => {
       const next = window.location.hash.replace(/^#/, "").trim();
