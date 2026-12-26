@@ -8,7 +8,6 @@
 
   const RESUME = {
     name: "Rizaldi Sakim Suhadi",
-    shortWordmark: "RIZALDI",
     location: "Jeddah, Saudi Arabia",
     email: "rizaldisakims@gmail.com",
     phone: "+966567954116",
@@ -193,64 +192,6 @@
     { id: "all", label: "Show All", file: "all_resume.txt", key: "ga", num: "7", dividerBefore: true }
   ];
 
-  // Crisp 6x7 pixel block glyphs for the extruded retro 3D banner
-  const GLYPHS = {
-    R: [
-      "111110",
-      "110011",
-      "110011",
-      "111110",
-      "110110",
-      "110011",
-      "110011"
-    ],
-    I: [
-      "111111",
-      "001100",
-      "001100",
-      "001100",
-      "001100",
-      "001100",
-      "111111"
-    ],
-    Z: [
-      "111111",
-      "000011",
-      "000110",
-      "001100",
-      "011000",
-      "110000",
-      "111111"
-    ],
-    A: [
-      "011110",
-      "110011",
-      "110011",
-      "111111",
-      "110011",
-      "110011",
-      "110011"
-    ],
-    L: [
-      "110000",
-      "110000",
-      "110000",
-      "110000",
-      "110000",
-      "110000",
-      "111111"
-    ],
-    D: [
-      "111110",
-      "110011",
-      "110011",
-      "110011",
-      "110011",
-      "110011",
-      "111110"
-    ]
-  };
-
   // Authentic 16x16 pixel-art SVG icon paths (shape-rendering: crispEdges)
   const PIXEL_ICONS = {
     mail: [
@@ -306,7 +247,7 @@
   };
 
   // DOM References
-  const elWordmark = document.getElementById("pixel-wordmark");
+  const elBorderTracerLayer = document.getElementById("border-tracer-layer");
   const elSubjectButtons = document.getElementById("subject-buttons");
   const elSubtoggleBar = document.getElementById("subtoggle-bar");
   const elBufferContent = document.getElementById("buffer-content");
@@ -321,69 +262,8 @@
   const elPrintResume = document.getElementById("print-resume");
 
   /* ========================================================================
-     1. Pixel Wordmark & Pixel Icon Rendering
+     1. Pixel Icon Rendering & Random 0.5s Border-Circling Tracer
      ======================================================================== */
-  function renderWordmark() {
-    const word = RESUME.shortWordmark;
-    const cell = 14;
-    const gap = 1; // grid columns between letters
-    const colsPerChar = 6;
-    const rowsPerChar = 7;
-
-    const totalCols = word.length * colsPerChar + (word.length - 1) * gap;
-    const extBack = 10;
-    const extMid = 5;
-    const width = totalCols * cell + extBack + 6;
-    const height = rowsPerChar * cell + extBack + 6;
-
-    const backRects = [];
-    const midRects = [];
-    const faceRects = [];
-    const topBevels = [];
-    const botBevels = [];
-
-    for (let i = 0; i < word.length; i++) {
-      const ch = word[i];
-      const bitmap = GLYPHS[ch];
-      if (!bitmap) continue;
-      const offsetCol = i * (colsPerChar + gap);
-
-      for (let r = 0; r < rowsPerChar; r++) {
-        for (let c = 0; c < colsPerChar; c++) {
-          if (bitmap[r][c] !== "1") continue;
-          const x = (offsetCol + c) * cell + 2;
-          const y = r * cell + 2;
-
-          // Far 3D extruded wireframe block
-          backRects.push(
-            `<rect x="${x + extBack}" y="${y + extBack}" width="${cell}" height="${cell}" fill="#0e051c" stroke="#4f258a" stroke-width="1"/>`
-          );
-          // Mid stepped shadow block
-          midRects.push(
-            `<rect x="${x + extMid}" y="${y + extMid}" width="${cell}" height="${cell}" fill="#4a1f82" stroke="#1e0b38" stroke-width="1"/>`
-          );
-          // Front brick cell matching CHSHERSH's tiled letter texture
-          faceRects.push(
-            `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="#d8b4fe" stroke="#1e0a3a" stroke-width="1"/>`
-          );
-          topBevels.push(
-            `<rect x="${x + 1}" y="${y + 1}" width="${cell - 2}" height="3" fill="#efe2ff"/>`
-          );
-          botBevels.push(
-            `<rect x="${x + 1}" y="${y + cell - 4}" width="${cell - 2}" height="3" fill="#b47cf7"/>`
-          );
-        }
-      }
-    }
-
-    elWordmark.innerHTML =
-      `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">` +
-      `<g>${backRects.join("")}</g>` +
-      `<g>${midRects.join("")}</g>` +
-      `<g>${faceRects.join("")}${topBevels.join("")}${botBevels.join("")}</g>` +
-      `</svg>`;
-  }
-
   function renderPixelIcons() {
     document.querySelectorAll("[data-icon]").forEach((el) => {
       const name = el.getAttribute("data-icon");
@@ -1180,11 +1060,135 @@
     }
   }
 
+  function startRandomBorderTracer() {
+    if (!elBorderTracerLayer) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const selector = [
+      ".identity-box",
+      ".icon-box",
+      ".subject-btn",
+      ".buffer-frame",
+      ".chip-toggle",
+      ".skill-tag",
+      ".pixel-btn",
+      ".mini-copy-btn"
+    ].join(", ");
+
+    let lastTarget = null;
+    let timerId = null;
+
+    function pickCandidate() {
+      const candidates = Array.from(document.querySelectorAll(selector)).filter((el) => {
+        if (el.offsetParent === null) return false;
+        const rect = el.getBoundingClientRect();
+        return (
+          rect.width >= 20 &&
+          rect.height >= 16 &&
+          rect.bottom > 8 &&
+          rect.top < window.innerHeight - 8 &&
+          rect.right > 8 &&
+          rect.left < window.innerWidth - 8
+        );
+      });
+      if (!candidates.length) return null;
+      const pool = candidates.length > 1 ? candidates.filter((el) => el !== lastTarget) : candidates;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function launchTrace() {
+      if (document.hidden) {
+        scheduleNext(1200);
+        return;
+      }
+
+      const target = pickCandidate();
+      if (!target) {
+        scheduleNext(1400);
+        return;
+      }
+      lastTarget = target;
+
+      const startRect = target.getBoundingClientRect();
+      const pad = 1;
+      const w = Math.max(16, Math.round(startRect.width + pad * 2));
+      const h = Math.max(14, Math.round(startRect.height + pad * 2));
+
+      // Start on a random corner/edge each time (0, -25, -50, or -75)
+      const startOffset = -[0, 25, 50, 75][Math.floor(Math.random() * 4)];
+      const endOffset = startOffset - 100;
+
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("class", "border-tracer-svg");
+      svg.setAttribute("width", String(w));
+      svg.setAttribute("height", String(h));
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      svg.setAttribute("aria-hidden", "true");
+      svg.style.setProperty("--trace-start", String(startOffset));
+      svg.style.setProperty("--trace-end", String(endOffset));
+      svg.style.transform = `translate3d(${Math.round(startRect.left - pad)}px, ${Math.round(startRect.top - pad)}px, 0)`;
+
+      const mkRect = (cls) => {
+        const r = document.createElementNS(svgNS, "rect");
+        r.setAttribute("class", cls);
+        r.setAttribute("x", "1");
+        r.setAttribute("y", "1");
+        r.setAttribute("width", String(w - 2));
+        r.setAttribute("height", String(h - 2));
+        r.setAttribute("pathLength", "100");
+        return r;
+      };
+
+      const glowRect = mkRect("border-tracer-glow");
+      const coreRect = mkRect("border-tracer-core");
+      svg.appendChild(glowRect);
+      svg.appendChild(coreRect);
+      elBorderTracerLayer.appendChild(svg);
+
+      let cleaned = false;
+      let rafId = null;
+
+      function cleanup() {
+        if (cleaned) return;
+        cleaned = true;
+        if (rafId !== null) cancelAnimationFrame(rafId);
+        svg.remove();
+      }
+
+      // Keep tracer glued tightly to the target element during its 0.5s lap
+      function track() {
+        if (cleaned) return;
+        if (!target.isConnected) {
+          cleanup();
+          return;
+        }
+        const rect = target.getBoundingClientRect();
+        svg.style.transform = `translate3d(${Math.round(rect.left - pad)}px, ${Math.round(rect.top - pad)}px, 0)`;
+        rafId = requestAnimationFrame(track);
+      }
+
+      rafId = requestAnimationFrame(track);
+      coreRect.addEventListener("animationend", cleanup, { once: true });
+      setTimeout(cleanup, 580);
+
+      scheduleNext(1300 + Math.random() * 1400);
+    }
+
+    function scheduleNext(delayMs) {
+      if (timerId !== null) clearTimeout(timerId);
+      timerId = setTimeout(launchTrace, delayMs);
+    }
+
+    scheduleNext(700);
+  }
+
   /* ========================================================================
      9. Init
      ======================================================================== */
   function init() {
-    renderWordmark();
     renderPixelIcons();
     buildPrintResume();
 
@@ -1243,6 +1247,7 @@
     });
 
     document.addEventListener("keydown", handleKeydown);
+    startRandomBorderTracer();
   }
 
   init();
