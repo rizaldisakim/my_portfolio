@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -35,6 +35,20 @@
   <div id="border-tracer-layer" class="border-tracer-layer" aria-hidden="true"></div>
 
   <div class="page-shell">
+    <!-- Top-right theme switcher pill (Black/White <-> White/Black) -->
+    <div class="theme-toggle-wrap">
+      <button
+        type="button"
+        id="btn-toggle-theme"
+        class="theme-toggle-btn"
+        aria-pressed="false"
+        title="Switch between black and white theme (shortcut t)"
+      >
+        <span class="theme-icon" id="theme-icon" aria-hidden="true"></span>
+        <span id="theme-label">White Mode</span>
+      </button>
+    </div>
+
     <!-- Calm, spacious Hero centered around a true 3D sculpted wordmark -->
     <header class="hero reveal" id="hero">
       <p class="eyebrow">Jeddah, Saudi Arabia · Production &amp; IIoT</p>
@@ -190,6 +204,7 @@
         <div><kbd>j</kbd>/<kbd>↓</kbd> &amp; <kbd>k</kbd>/<kbd>↑</kbd></div><div>Move focus row</div>
         <div><kbd>l</kbd>/<kbd>Enter</kbd></div><div>Toggle focused item</div>
         <div><kbd>c</kbd></div><div>Toggle retro scanlines</div>
+        <div><kbd>t</kbd></div><div>Switch black / white theme</div>
         <div><kbd>Esc</kbd></div><div>Reset filters / close</div>
       </div>
     </div>

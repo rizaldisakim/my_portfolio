@@ -254,12 +254,15 @@
     linkedin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 10.5V16M8 7.6v.1M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M12 10.5V16"/></svg>`,
     globe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 12h16.4M12 3.5c2.6 2.5 3.9 5.3 3.9 8.5s-1.3 6-3.9 8.5c-2.6-2.5-3.9-5.3-3.9-8.5s1.3-6 3.9-8.5z"/></svg>`,
     copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.8A2.3 2.3 0 0 0 13.2 4.5H6.8a2.3 2.3 0 0 0-2.3 2.3v6.4a2.3 2.3 0 0 0 2.3 2.3h1.7"/></svg>`,
-    "arrow-up-right": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>`
+    "arrow-up-right": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>`,
+    sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`,
+    moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.5 6.5 0 0 0 11 11z"/></svg>`
   };
 
   const STORAGE_KEYS = {
     subject: "rizaldi_portfolio_subject_v1",
-    crt: "rizaldi_portfolio_crt_v1"
+    crt: "rizaldi_portfolio_crt_v1",
+    theme: "rizaldi_portfolio_theme_v1"
   };
 
   const state = {
@@ -281,7 +284,8 @@
     cursorIndex: 0,
     chord: "",
     chordTimer: null,
-    crtOn: false
+    crtOn: false,
+    theme: "dark"
   };
 
   // DOM References
@@ -296,6 +300,9 @@
   const elStatusMsg = document.getElementById("status-message");
   const elStatusPos = document.getElementById("status-pos");
   const elBtnCrt = document.getElementById("btn-toggle-crt");
+  const elBtnTheme = document.getElementById("btn-toggle-theme");
+  const elThemeIcon = document.getElementById("theme-icon");
+  const elThemeLabel = document.getElementById("theme-label");
   const elBtnShortcuts = document.getElementById("btn-shortcuts");
   const elShortcutsPopover = document.getElementById("shortcuts-popover");
   const elBtnCloseShortcuts = document.getElementById("btn-close-shortcuts");
@@ -361,16 +368,16 @@
     for (const cell of wallCells) {
       const { x, y, rightOpen, botOpen } = cell;
       backSil.push(
-        `<rect x="${x + dx}" y="${y + dy}" width="${S + 0.5}" height="${S + 0.5}" fill="#17072e"/>`
+        `<rect x="${x + dx}" y="${y + dy}" width="${S + 0.5}" height="${S + 0.5}" style="fill: var(--wm-back);"/>`
       );
       if (rightOpen) {
         rightWalls.push(
-          `<polygon points="${x + S},${y} ${x + S + dx},${y + dy} ${x + S + dx},${y + S + dy} ${x + S},${y + S}" fill="url(#sideRight)" stroke="#3e1872" stroke-width="0.4"/>`
+          `<polygon points="${x + S},${y} ${x + S + dx},${y + dy} ${x + S + dx},${y + S + dy} ${x + S},${y + S}" fill="url(#sideRight)" stroke-width="0.4" style="stroke: var(--wm-side-stroke);"/>`
         );
       }
       if (botOpen) {
         botWalls.push(
-          `<polygon points="${x},${y + S} ${x + S},${y + S} ${x + S + dx},${y + S + dy} ${x + dx},${y + S + dy}" fill="url(#sideBottom)" stroke="#1b0736" stroke-width="0.4"/>`
+          `<polygon points="${x},${y + S} ${x + S},${y + S} ${x + S + dx},${y + S + dy} ${x + dx},${y + S + dy}" fill="url(#sideBottom)" stroke-width="0.4" style="stroke: var(--wm-bot-stroke);"/>`
         );
       }
     }
@@ -383,12 +390,12 @@
       );
       if (topOpen) {
         rimTops.push(
-          `<line x1="${x}" y1="${y + 0.9}" x2="${x + S}" y2="${y + 0.9}" stroke="#f7efff" stroke-width="1.8" stroke-linecap="square"/>`
+          `<line x1="${x}" y1="${y + 0.9}" x2="${x + S}" y2="${y + 0.9}" stroke-width="1.8" stroke-linecap="square" style="stroke: var(--wm-rim-top);"/>`
         );
       }
       if (leftOpen) {
         rimLefts.push(
-          `<line x1="${x + 0.9}" y1="${y}" x2="${x + 0.9}" y2="${y + S}" stroke="rgba(245,235,255,0.58)" stroke-width="1.2" stroke-linecap="square"/>`
+          `<line x1="${x + 0.9}" y1="${y}" x2="${x + 0.9}" y2="${y + S}" stroke-width="1.2" stroke-linecap="square" style="stroke: var(--wm-rim-left);"/>`
         );
       }
     }
@@ -400,23 +407,23 @@
       `<svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">` +
       `<defs>` +
       `<linearGradient id="frontFace" x1="0" y1="${padTop}" x2="0" y2="${padTop + rowsPer * S}" gradientUnits="userSpaceOnUse">` +
-      `<stop offset="0%" stop-color="#f7efff"/>` +
-      `<stop offset="32%" stop-color="#dbc4ff"/>` +
-      `<stop offset="72%" stop-color="#a67df7"/>` +
-      `<stop offset="100%" stop-color="#7643dc"/>` +
+      `<stop offset="0%" style="stop-color: var(--wm-front-0);"/>` +
+      `<stop offset="32%" style="stop-color: var(--wm-front-1);"/>` +
+      `<stop offset="72%" style="stop-color: var(--wm-front-2);"/>` +
+      `<stop offset="100%" style="stop-color: var(--wm-front-3);"/>` +
       `</linearGradient>` +
       `<linearGradient id="sideRight" x1="0" y1="0" x2="1" y2="1">` +
-      `<stop offset="0%" stop-color="#6b34c4"/>` +
-      `<stop offset="55%" stop-color="#3c1675"/>` +
-      `<stop offset="100%" stop-color="#1d093c"/>` +
+      `<stop offset="0%" style="stop-color: var(--wm-side-0);"/>` +
+      `<stop offset="55%" style="stop-color: var(--wm-side-1);"/>` +
+      `<stop offset="100%" style="stop-color: var(--wm-side-2);"/>` +
       `</linearGradient>` +
       `<linearGradient id="sideBottom" x1="0" y1="0" x2="0" y2="1">` +
-      `<stop offset="0%" stop-color="#3a166e"/>` +
-      `<stop offset="100%" stop-color="#110424"/>` +
+      `<stop offset="0%" style="stop-color: var(--wm-bot-0);"/>` +
+      `<stop offset="100%" style="stop-color: var(--wm-bot-1);"/>` +
       `</linearGradient>` +
       `<radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">` +
-      `<stop offset="0%" stop-color="rgba(139, 92, 246, 0.34)"/>` +
-      `<stop offset="55%" stop-color="rgba(88, 28, 135, 0.14)"/>` +
+      `<stop offset="0%" style="stop-color: var(--wm-shadow-0);"/>` +
+      `<stop offset="55%" style="stop-color: var(--wm-shadow-1);"/>` +
       `<stop offset="100%" stop-color="rgba(0, 0, 0, 0)"/>` +
       `</radialGradient>` +
       `</defs>` +
@@ -627,6 +634,24 @@
       }
     } catch {
       setStatus(`Copy failed — ${text}`);
+    }
+  }
+
+  function setTheme(theme) {
+    state.theme = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", state.theme);
+    const isLight = state.theme === "light";
+    if (elBtnTheme) {
+      elBtnTheme.setAttribute("aria-pressed", String(isLight));
+      elThemeLabel.textContent = isLight ? "Black Mode" : "White Mode";
+      elThemeIcon.innerHTML = isLight ? LINE_ICONS.moon : LINE_ICONS.sun;
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", isLight ? "#f7f7f8" : "#050506");
+    try {
+      localStorage.setItem(STORAGE_KEYS.theme, state.theme);
+    } catch {
+      /* ignore */
     }
   }
 
@@ -1293,6 +1318,12 @@
       return;
     }
 
+    if (key === "t") {
+      setTheme(state.theme === "light" ? "dark" : "light");
+      setStatus(state.theme === "light" ? "Theme: White / Black ink" : "Theme: Black / White ink");
+      return;
+    }
+
     if (key === "j" || event.key === "ArrowDown") {
       event.preventDefault();
       state.cursorIndex += 1;
@@ -1329,6 +1360,12 @@
     buildPrintResume();
 
     try {
+      setTheme(localStorage.getItem(STORAGE_KEYS.theme) || "dark");
+    } catch {
+      setTheme("dark");
+    }
+
+    try {
       setCrt(localStorage.getItem(STORAGE_KEYS.crt) === "1");
     } catch {
       setCrt(false);
@@ -1350,6 +1387,12 @@
     renderSubjectNav();
     selectSubject(initial, false);
 
+    if (elBtnTheme) {
+      elBtnTheme.addEventListener("click", () => {
+        setTheme(state.theme === "light" ? "dark" : "light");
+        setStatus(state.theme === "light" ? "Theme: White / Black ink" : "Theme: Black / White ink");
+      });
+    }
     elBtnQuickCopy.addEventListener("click", () => copyText(RESUME.email, "email", elQuickCopyLabel));
     elBtnFooterPrint.addEventListener("click", () => window.print());
     elBtnCrt.addEventListener("click", () => {
