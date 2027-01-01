@@ -8,147 +8,161 @@
     name="description"
     content="Portfolio of Rizaldi Sakim Suhadi — Production Administrator and Computer Science undergraduate working across Linux, IIoT automation, ERP systems, and cybersecurity."
   />
-  <meta name="theme-color" content="#050507" />
+  <meta name="theme-color" content="#050506" />
+  <!-- Clean monochrome geometric 4-petal star emblem favicon (matches brand mark) -->
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='48%25' r='58%25'%3E%3Cstop offset='0%25' stop-color='%23fff6b8'/%3E%3Cstop offset='38%25' stop-color='%23ff8a00'/%3E%3Cstop offset='72%25' stop-color='%23dc2626'/%3E%3Cstop offset='100%25' stop-color='%2309090b'/%3E%3C/radialGradient%3E%3ClinearGradient id='s' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.48'/%3E%3Cstop offset='42%25' stop-color='%23ffffff' stop-opacity='0.06'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='url(%23g)' stroke='%23ffffff' stroke-opacity='0.28' stroke-width='1'/%3E%3Cpath d='M1 8a7 7 0 0 1 7-7h16a7 7 0 0 1 7 7v5C22 10 10 16 1 19V8z' fill='url(%23s)'/%3E%3Cpath d='M10 9h8.2a4.6 4.6 0 0 1 1.6 8.9L23 23h-4.1l-2.8-4.6H13.6V23H10V9zm3.6 3.2v3.2h4.1a1.6 1.6 0 0 0 0-3.2h-4.1z' fill='%23ffffff'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M16 5.5c.8 5.2 5.3 9.7 10.5 10.5-5.2.8-9.7 5.3-10.5 10.5-.8-5.2-5.3-9.7-10.5-10.5 5.2-.8 9.7-5.3 10.5-10.5z' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='2.1' fill='%2309090b'/%3E%3C/svg%3E"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="crt-off">
-  <a class="skip-link" href="#stage-content">Skip to resume content</a>
+  <a class="skip-link" href="#stage-shell">Skip to resume content</a>
 
-  <!-- Fixed atmospheric split-tone backdrop + glowing ambient orbs (GPU-safe) -->
-  <div class="split-backdrop" aria-hidden="true"></div>
-  <div class="ambient-bg" aria-hidden="true">
-    <span class="orb orb-primary"></span>
-    <span class="orb orb-secondary"></span>
+  <!-- Subtle fixed sky & atmospheric layers (GPU-safe) -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-glow"></div>
+    <div class="sky-stars">
+      <span class="star" style="top:14%;left:13%;"></span>
+      <span class="star" style="top:28%;left:82%;"></span>
+      <span class="star" style="top:19%;left:68%;"></span>
+      <span class="star" style="top:46%;left:22%;"></span>
+      <span class="star" style="top:41%;left:76%;"></span>
+      <span class="star" style="top:58%;left:36%;"></span>
+      <span class="streak" style="top:10%;left:20%;--d:7s;--delay:0s;"></span>
+      <span class="streak" style="top:6%;left:78%;--d:9s;--delay:-3s;"></span>
+      <span class="streak" style="top:34%;left:34%;--d:8s;--delay:-5s;"></span>
+      <span class="streak" style="top:26%;left:64%;--d:10s;--delay:-1.5s;"></span>
+    </div>
   </div>
   <div class="grain-overlay" aria-hidden="true"></div>
   <div class="crt-overlay" aria-hidden="true"></div>
-  <div id="border-tracer-layer" class="border-tracer-layer" aria-hidden="true"></div>
-  <div id="gloss-sweep-layer" class="gloss-sweep-layer" aria-hidden="true"></div>
 
-  <div class="page-shell">
-    <!-- Top-right theme switcher pill (Black/White <-> White/Black) -->
-    <div class="theme-toggle-wrap">
-      <button
-        type="button"
-        id="btn-toggle-theme"
-        class="theme-toggle-btn"
-        aria-pressed="false"
-        title="Switch between black and white theme (shortcut t)"
-      >
-        <span class="theme-icon" id="theme-icon" aria-hidden="true"></span>
-        <span id="theme-label">White Mode</span>
-      </button>
-    </div>
+  <!-- Top Minimal Header Bar (mirrors Onion AI reference) -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="#summary" id="brand-link" aria-label="Rizaldi Sakim Suhadi home">
+        <span class="brand-mark" data-icon="emblem" aria-hidden="true"></span>
+        <span class="brand-name">Rizaldi</span>
+      </a>
 
-    <!-- Calm, spacious Hero centered around a true 3D sculpted wordmark + glossy NOVA visor -->
-    <header class="hero reveal" id="hero">
-      <p class="eyebrow">Jeddah, Saudi Arabia · Production &amp; IIoT</p>
+      <nav class="top-links" id="subject-buttons" aria-label="Resume subject toggles"></nav>
 
-      <div class="wordmark-stage" id="wordmark-stage">
-        <div class="nova-visor" aria-hidden="true">
-          <div class="nova-orb-wrap">
-            <span class="nova-orb"></span>
-            <span class="nova-spec nova-spec-left"></span>
-            <span class="nova-spec nova-spec-right"></span>
-          </div>
-          <div class="nova-glass">
-            <span class="nova-sheen"></span>
-            <div class="nova-meta-bar">
-              <span>// RIZALDI //</span>
-              <span>// IIoT · SYS //</span>
-            </div>
-          </div>
-        </div>
-        <h1 class="sr-only">Rizaldi Sakim Suhadi</h1>
-        <div id="wordmark-3d" class="wordmark-3d" aria-hidden="true"></div>
-      </div>
-
-      <p class="hero-subtitle">
-        <strong class="hero-name-full">Rizaldi Sakim Suhadi</strong> — Production Administrator &amp; Computer Science undergraduate working across Linux, IoT automation, ERP workflows, and cybersecurity.
-      </p>
-
-      <!-- Minimal precision quick links (with gg+key shortcuts preserved) -->
-      <nav class="quick-links" aria-label="Quick contact links">
-        <a
-          class="quick-pill"
-          href="mailto:rizaldisakims@gmail.com"
-          data-chord="gge"
-          aria-label="Send email to rizaldisakims@gmail.com (shortcut g g e)"
-          title="Email (gge)"
+      <div class="top-actions">
+        <button
+          type="button"
+          id="btn-toggle-audio"
+          class="icon-pill"
+          aria-pressed="false"
+          title="Toggle futuristic sky ambience &amp; UI sound (shortcut m)"
+          aria-label="Toggle sky sound"
         >
-          <span class="quick-icon" data-icon="mail"></span>
-          <span>Email</span>
-        </a>
-
-        <a
-          class="quick-pill"
-          href="tel:+966567954116"
-          data-chord="ggp"
-          aria-label="Call +966567954116 (shortcut g g p)"
-          title="Phone (ggp)"
-        >
-          <span class="quick-icon" data-icon="phone"></span>
-          <span>Call</span>
-        </a>
-
-        <a
-          class="quick-pill"
-          href="https://linkedin.com/in/rizaldisakimsuhadi"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-chord="ggl"
-          aria-label="Open LinkedIn profile (shortcut g g l)"
-          title="LinkedIn (ggl)"
-        >
-          <span class="quick-icon" data-icon="linkedin"></span>
-          <span>LinkedIn</span>
-        </a>
-
-        <a
-          class="quick-pill"
-          href="https://rizaldisakim.github.io/my_portfolio/"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-chord="ggw"
-          aria-label="Open portfolio website (shortcut g g w)"
-          title="Portfolio (ggw)"
-        >
-          <span class="quick-icon" data-icon="globe"></span>
-          <span>Web</span>
-        </a>
+          <span class="audio-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="pill-text" id="audio-label">Sound</span>
+        </button>
 
         <button
           type="button"
-          class="quick-pill"
-          id="btn-quick-copy-email"
-          data-chord="ggc"
-          aria-label="Copy email address (shortcut g g c)"
-          title="Copy email (ggc)"
+          id="btn-toggle-theme"
+          class="icon-pill"
+          aria-pressed="false"
+          title="Switch black / white theme (shortcut t)"
+          aria-label="Switch black or white theme"
         >
-          <span class="quick-icon" data-icon="copy"></span>
-          <span id="quick-copy-label">Copy</span>
+          <span class="pill-icon" id="theme-icon" aria-hidden="true"></span>
         </button>
-      </nav>
-    </header>
 
-    <!-- Fluid Island Floating Subject Toggle Bar -->
-    <div class="island-wrap reveal" style="--reveal-delay: 80ms;">
-      <nav class="island-nav" id="subject-buttons" aria-label="Resume subject toggles"></nav>
+        <button type="button" class="nav-cta" id="btn-nav-print">Print CV</button>
+
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="btn-mobile-menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu-overlay"
+          aria-label="Open navigation menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Glass Navigation Overlay -->
+  <div id="mobile-menu-overlay" class="mobile-menu" hidden>
+    <nav class="mobile-menu-links" id="mobile-subject-buttons" aria-label="Mobile resume navigation"></nav>
+  </div>
+
+  <!-- Hero Section (mirrors Onion AI vertical symmetry + sweeping monochrome waves) -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-content reveal">
+      <p class="hero-eyebrow">
+        <span class="eyebrow-icon" data-icon="spark" aria-hidden="true"></span>
+        <span>Jeddah, Saudi Arabia · Production &amp; IIoT</span>
+      </p>
+
+      <h1 id="hero-title" class="hero-title">
+        Rizaldi Sakim Suhadi.<br />
+        Built for Linux &amp; IIoT.
+      </h1>
+
+      <p class="hero-sub">
+        Production Administrator. CS Undergrad. Systems &amp; Security.
+      </p>
+
+      <div class="hero-cta-wrap">
+        <button type="button" class="hero-cta" id="btn-enter-portfolio">
+          <span>Explore Resume</span>
+        </button>
+        <div class="hero-beam" aria-hidden="true"></div>
+        <button
+          type="button"
+          class="hero-emblem-card"
+          id="btn-hero-emblem"
+          title="Click to jump to Resume (or toggle Sky Sound)"
+          aria-label="Explore Resume"
+        >
+          <span class="emblem-inner" data-icon="emblem" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <!-- Quiet quick contact row preserving gg+key shortcuts -->
+      <div class="hero-quick-row" role="navigation" aria-label="Quick contact links">
+        <a class="quick-link" href="mailto:rizaldisakims@gmail.com" data-chord="gge" title="Email (gge)">
+          <span class="quick-ico" data-icon="mail"></span><span>Email</span>
+        </a>
+        <a class="quick-link" href="tel:+966567954116" data-chord="ggp" title="Call (ggp)">
+          <span class="quick-ico" data-icon="phone"></span><span>Call</span>
+        </a>
+        <a class="quick-link" href="https://linkedin.com/in/rizaldisakimsuhadi" target="_blank" rel="noopener noreferrer" data-chord="ggl" title="LinkedIn (ggl)">
+          <span class="quick-ico" data-icon="linkedin"></span><span>LinkedIn</span>
+        </a>
+        <a class="quick-link" href="https://rizaldisakim.github.io/my_portfolio/" target="_blank" rel="noopener noreferrer" data-chord="ggw" title="Portfolio (ggw)">
+          <span class="quick-ico" data-icon="globe"></span><span>Web</span>
+        </a>
+        <button type="button" class="quick-link" id="btn-quick-copy-email" data-chord="ggc" title="Copy email (ggc)">
+          <span class="quick-ico" data-icon="copy"></span><span id="quick-copy-label">Copy</span>
+        </button>
+      </div>
     </div>
 
-    <!-- Double-Bezel (Doppelrand) Main Stage -->
-    <main class="stage-shell reveal" id="stage-shell" style="--reveal-delay: 140ms;" aria-label="Resume content viewer">
+    <!-- Sweeping Monochrome Layered Contour Waves (inspired by Onion AI) -->
+    <div id="hero-waves" class="hero-waves" aria-hidden="true"></div>
+  </section>
+
+  <!-- Main Double-Bezel Resume Stage -->
+  <div class="main-wrap">
+    <main class="stage-shell reveal" id="stage-shell" style="--reveal-delay: 120ms;" aria-label="Resume content viewer">
       <div class="stage-core">
         <div class="stage-header">
           <div class="stage-title-group">
@@ -164,19 +178,19 @@
         <!-- Dynamic resume content -->
         <div id="stage-content" class="stage-content" tabindex="0"></div>
 
-        <!-- Calm live feedback footer inside stage -->
+        <!-- Quiet status footer inside stage -->
         <div class="stage-footer">
           <span id="status-message" class="status-message" role="status" aria-live="polite">
-            Use subject toggles or press ? for keyboard shortcuts
+            Toggle subjects above or press ? for keyboard shortcuts
           </span>
           <div class="stage-footer-controls">
-            <span id="status-pos" class="status-pos">Item 1/1</span>
+            <span id="status-pos" class="status-pos">1/6</span>
             <button
               type="button"
               id="btn-toggle-crt"
               class="micro-pill"
               aria-pressed="false"
-              title="Toggle subtle retro scanlines (shortcut c)"
+              title="Toggle subtle scanlines (shortcut c)"
             >
               Scanlines Off
             </button>
@@ -195,18 +209,16 @@
       </div>
     </main>
 
-    <footer class="site-footer reveal" style="--reveal-delay: 200ms;">
+    <footer class="site-footer">
       <p class="footer-meta">Rizaldi Sakim Suhadi · Jeddah, Saudi Arabia</p>
-      <div class="footer-actions">
-        <button type="button" class="btn-island" id="btn-footer-print">
-          <span>Print Resume</span>
-          <span class="btn-icon-circle" data-icon="arrow-up-right"></span>
-        </button>
-      </div>
+      <button type="button" class="footer-btn" id="btn-footer-print">
+        <span>Print Resume</span>
+        <span class="btn-circle" data-icon="arrow-up-right" aria-hidden="true"></span>
+      </button>
     </footer>
   </div>
 
-  <!-- Minimal Shortcuts Popover (keeps main UI calm and uncluttered) -->
+  <!-- Minimal Shortcuts Popover -->
   <div id="shortcuts-popover" class="shortcuts-popover" role="dialog" aria-label="Keyboard shortcuts" hidden>
     <div class="popover-core">
       <div class="popover-head">
@@ -216,11 +228,12 @@
       <div class="popover-grid">
         <div><kbd>1</kbd>–<kbd>7</kbd></div><div>Switch subject tab</div>
         <div><kbd>g</kbd>+<kbd>s/e/d/c/k/x/a</kbd></div><div>Jump to subject</div>
-        <div><kbd>gg</kbd>+<kbd>e/p/l/w/c</kbd></div><div>Trigger contact action</div>
+        <div><kbd>gg</kbd>+<kbd>e/p/l/w/c</kbd></div><div>Contact link / copy</div>
         <div><kbd>j</kbd>/<kbd>↓</kbd> &amp; <kbd>k</kbd>/<kbd>↑</kbd></div><div>Move focus row</div>
         <div><kbd>l</kbd>/<kbd>Enter</kbd></div><div>Toggle focused item</div>
-        <div><kbd>c</kbd></div><div>Toggle retro scanlines</div>
+        <div><kbd>m</kbd></div><div>Toggle sky audio</div>
         <div><kbd>t</kbd></div><div>Switch black / white theme</div>
+        <div><kbd>c</kbd></div><div>Toggle scanlines</div>
         <div><kbd>Esc</kbd></div><div>Reset filters / close</div>
       </div>
     </div>
