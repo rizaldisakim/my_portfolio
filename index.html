@@ -12,7 +12,7 @@
   <link
     rel="icon"
     type="image/svg+xml"
-  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236b21a8'/%3E%3Cpath d='M9 9h10a4 4 0 0 1 0 8h-3l6 6h-4l-5.5-6H12v6H9V9zm3 3v3h6a1.5 1.5 0 0 0 0-3h-6z' fill='%23ffffff'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='48%25' r='58%25'%3E%3Cstop offset='0%25' stop-color='%23fff6b8'/%3E%3Cstop offset='38%25' stop-color='%23ff8a00'/%3E%3Cstop offset='72%25' stop-color='%23dc2626'/%3E%3Cstop offset='100%25' stop-color='%2309090b'/%3E%3C/radialGradient%3E%3ClinearGradient id='s' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.48'/%3E%3Cstop offset='42%25' stop-color='%23ffffff' stop-opacity='0.06'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='url(%23g)' stroke='%23ffffff' stroke-opacity='0.28' stroke-width='1'/%3E%3Cpath d='M1 8a7 7 0 0 1 7-7h16a7 7 0 0 1 7 7v5C22 10 10 16 1 19V8z' fill='url(%23s)'/%3E%3Cpath d='M10 9h8.2a4.6 4.6 0 0 1 1.6 8.9L23 23h-4.1l-2.8-4.6H13.6V23H10V9zm3.6 3.2v3.2h4.1a1.6 1.6 0 0 0 0-3.2h-4.1z' fill='%23ffffff'/%3E%3C/svg%3E"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,7 +25,8 @@
 <body class="crt-off">
   <a class="skip-link" href="#stage-content">Skip to resume content</a>
 
-  <!-- Fixed atmospheric OLED backdrop layers (GPU-safe, non-scrolling) -->
+  <!-- Fixed atmospheric split-tone backdrop + glowing ambient orbs (GPU-safe) -->
+  <div class="split-backdrop" aria-hidden="true"></div>
   <div class="ambient-bg" aria-hidden="true">
     <span class="orb orb-primary"></span>
     <span class="orb orb-secondary"></span>
@@ -33,6 +34,7 @@
   <div class="grain-overlay" aria-hidden="true"></div>
   <div class="crt-overlay" aria-hidden="true"></div>
   <div id="border-tracer-layer" class="border-tracer-layer" aria-hidden="true"></div>
+  <div id="gloss-sweep-layer" class="gloss-sweep-layer" aria-hidden="true"></div>
 
   <div class="page-shell">
     <!-- Top-right theme switcher pill (Black/White <-> White/Black) -->
@@ -49,11 +51,25 @@
       </button>
     </div>
 
-    <!-- Calm, spacious Hero centered around a true 3D sculpted wordmark -->
+    <!-- Calm, spacious Hero centered around a true 3D sculpted wordmark + glossy NOVA visor -->
     <header class="hero reveal" id="hero">
       <p class="eyebrow">Jeddah, Saudi Arabia · Production &amp; IIoT</p>
 
       <div class="wordmark-stage" id="wordmark-stage">
+        <div class="nova-visor" aria-hidden="true">
+          <div class="nova-orb-wrap">
+            <span class="nova-orb"></span>
+            <span class="nova-spec nova-spec-left"></span>
+            <span class="nova-spec nova-spec-right"></span>
+          </div>
+          <div class="nova-glass">
+            <span class="nova-sheen"></span>
+            <div class="nova-meta-bar">
+              <span>// RIZALDI //</span>
+              <span>// IIoT · SYS //</span>
+            </div>
+          </div>
+        </div>
         <h1 class="sr-only">Rizaldi Sakim Suhadi</h1>
         <div id="wordmark-3d" class="wordmark-3d" aria-hidden="true"></div>
       </div>

@@ -292,6 +292,7 @@
   const elHero = document.getElementById("hero");
   const elWordmark3d = document.getElementById("wordmark-3d");
   const elBorderTracerLayer = document.getElementById("border-tracer-layer");
+  const elGlossSweepLayer = document.getElementById("gloss-sweep-layer");
   const elSubjectButtons = document.getElementById("subject-buttons");
   const elStageHeading = document.getElementById("stage-heading");
   const elStageMeta = document.getElementById("stage-meta");
@@ -592,6 +593,113 @@
     }
 
     scheduleNext(1300);
+  }
+
+  /* ========================================================================
+     2b. Random Glossy Specular Sheen Sweep Across Visible UI Objects
+     ======================================================================== */
+  function startRandomGlossSweep() {
+    if (!elGlossSweepLayer) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const selector = [
+      ".nova-glass",
+      ".stage-shell",
+      ".island-nav",
+      ".quick-pill",
+      ".metric-card",
+      ".entry-card",
+      ".skill-group",
+      ".chip-toggle",
+      ".contact-row",
+      ".theme-toggle-btn",
+      ".btn-island"
+    ].join(", ");
+
+    let lastTarget = null;
+    let timerId = null;
+
+    function pickTarget() {
+      const candidates = Array.from(document.querySelectorAll(selector)).filter((el) => {
+        if (el.offsetParent === null) return false;
+        const rect = el.getBoundingClientRect();
+        return (
+          rect.width >= 56 &&
+          rect.height >= 28 &&
+          rect.bottom > 16 &&
+          rect.top < window.innerHeight - 16 &&
+          rect.right > 16 &&
+          rect.left < window.innerWidth - 16
+        );
+      });
+      if (!candidates.length) return null;
+      const pool = candidates.length > 1 ? candidates.filter((el) => el !== lastTarget) : candidates;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function launchGloss() {
+      if (document.hidden) {
+        scheduleNext(2000);
+        return;
+      }
+
+      const target = pickTarget();
+      if (!target) {
+        scheduleNext(1800);
+        return;
+      }
+      lastTarget = target;
+
+      const startRect = target.getBoundingClientRect();
+      const cs = window.getComputedStyle(target);
+      const radius = cs.borderRadius || "16px";
+
+      const wrap = document.createElement("div");
+      wrap.className = "gloss-sweep-el";
+      wrap.style.width = `${Math.round(startRect.width)}px`;
+      wrap.style.height = `${Math.round(startRect.height)}px`;
+      wrap.style.borderRadius = radius;
+      wrap.style.transform = `translate3d(${Math.round(startRect.left)}px, ${Math.round(startRect.top)}px, 0)`;
+
+      const beam = document.createElement("span");
+      beam.className = "gloss-sweep-beam";
+      wrap.appendChild(beam);
+      elGlossSweepLayer.appendChild(wrap);
+
+      let cleaned = false;
+      let rafId = null;
+
+      function cleanup() {
+        if (cleaned) return;
+        cleaned = true;
+        if (rafId !== null) cancelAnimationFrame(rafId);
+        wrap.remove();
+      }
+
+      function track() {
+        if (cleaned) return;
+        if (!target.isConnected) {
+          cleanup();
+          return;
+        }
+        const rect = target.getBoundingClientRect();
+        wrap.style.transform = `translate3d(${Math.round(rect.left)}px, ${Math.round(rect.top)}px, 0)`;
+        rafId = requestAnimationFrame(track);
+      }
+
+      rafId = requestAnimationFrame(track);
+      beam.addEventListener("animationend", cleanup, { once: true });
+      setTimeout(cleanup, 980);
+
+      scheduleNext(1900 + Math.random() * 1800);
+    }
+
+    function scheduleNext(delayMs) {
+      if (timerId !== null) clearTimeout(timerId);
+      timerId = setTimeout(launchGloss, delayMs);
+    }
+
+    scheduleNext(1600);
   }
 
   /* ========================================================================
@@ -1411,6 +1519,7 @@
 
     document.addEventListener("keydown", handleKeydown);
     startRandomBorderTracer();
+    startRandomGlossSweep();
   }
 
   init();
