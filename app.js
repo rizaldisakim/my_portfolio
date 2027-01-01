@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Rizaldi Sakim Suhadi — Monochrome Sci-Fi Portfolio (Onion AI Aesthetic)
-   Features: Sweeping SVG waves, Web Audio sky ambience, full resume toggles
+   Rizaldi Sakim Suhadi — Original Orbital Sky Portfolio
+   Swirling cosmic canvas + shooting stars + Web Audio sky ambience
    ========================================================================== */
 
 (() => {
@@ -118,10 +118,9 @@
     { id: "all", label: "All", key: "ga", num: "7" }
   ];
 
-  // Clean minimalist monochrome icons matching Onion AI reference
+  // Original minimalist Orbital Node emblem (unique to Rizaldi)
   const ICONS = {
-    emblem: `<svg viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M16 2.5c1.2 7.2 6.3 12.3 13.5 13.5-7.2 1.2-12.3 6.3-13.5 13.5-1.2-7.2-6.3-12.3-13.5-13.5 7.2-1.2 12.3-6.3 13.5-13.5z"/><circle cx="16" cy="16" r="2.7" fill="#09090b"/></svg>`,
-    spark: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 3.5 9h4L7 14.5 12.5 7h-4L9 1.5z"/></svg>`,
+    orbit: `<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="3.6" fill="currentColor"/><ellipse cx="16" cy="16" rx="12.2" ry="4.9" stroke="currentColor" stroke-width="1.6" transform="rotate(-28 16 16)"/><circle cx="25.8" cy="10.8" r="2.1" fill="currentColor"/></svg>`,
     mail: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.5 12 13l8-5.5"/></svg>`,
     phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h3l1.4 4.2-2.1 1.6a13.5 13.5 0 0 0 5.8 5.8l1.6-2.1 4.2 1.4v3A2.5 2.5 0 0 1 18 20C9.7 20 4 14.3 4 6a2.5 2.5 0 0 1 2.6-2.5z"/></svg>`,
     linkedin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 10.5V16M8 7.6v.1M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M12 10.5V16"/></svg>`,
@@ -155,7 +154,7 @@
   };
 
   // DOM References
-  const elWaves = document.getElementById("hero-waves");
+  const elCanvas = document.getElementById("sky-canvas");
   const elSubjectButtons = document.getElementById("subject-buttons");
   const elMobileSubjectButtons = document.getElementById("mobile-subject-buttons");
   const elMobileMenu = document.getElementById("mobile-menu-overlay");
@@ -174,7 +173,6 @@
   const elThemeIcon = document.getElementById("theme-icon");
   const elBtnNavPrint = document.getElementById("btn-nav-print");
   const elBtnEnter = document.getElementById("btn-enter-portfolio");
-  const elBtnHeroEmblem = document.getElementById("btn-hero-emblem");
   const elBtnQuickCopy = document.getElementById("btn-quick-copy-email");
   const elQuickCopyLabel = document.getElementById("quick-copy-label");
   const elBtnCrt = document.getElementById("btn-toggle-crt");
@@ -185,47 +183,231 @@
   const elPrintResume = document.getElementById("print-resume");
 
   /* ========================================================================
-     1. Sweeping Monochrome Silk Ribbon Waves (inspired by Onion AI)
+     1. Swirling Starfield + Shooting Stars Canvas Engine
      ======================================================================== */
-  function renderHeroWaves() {
-    if (!elWaves) return;
-    const w = 1440;
-    const h = 360;
-    const lines = [];
-    const layers = 26;
+  function startSkyCanvas() {
+    if (!elCanvas) return;
+    const ctx = elCanvas.getContext("2d");
+    if (!ctx) return;
 
-    for (let i = 0; i < layers; i++) {
-      const t = i / (layers - 1);
-      const opacity = (0.48 - t * 0.36).toFixed(3);
-      const sw = (1.35 - t * 0.65).toFixed(2);
-      const yOffset = i * 9.5;
-      const d =
-        `M -40 ${Math.round(30 + yOffset * 0.72)} ` +
-        `C ${Math.round(160 + i * 7)} ${Math.round(12 + yOffset * 0.95)}, ` +
-        `${Math.round(330 + i * 10)} ${Math.round(332 - yOffset * 0.14)}, ` +
-        `720 ${Math.round(336 - i * 2.1)} ` +
-        `C ${Math.round(1110 - i * 10)} ${Math.round(332 - yOffset * 0.14)}, ` +
-        `${Math.round(1280 - i * 7)} ${Math.round(12 + yOffset * 0.95)}, ` +
-        `1480 ${Math.round(30 + yOffset * 0.72)}`;
-      lines.push(
-        `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-opacity="${opacity}"/>`
-      );
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let rafId = null;
+    let lastTime = 0;
+
+    // Swirling orbital particles
+    const STAR_COUNT = 135;
+    const stars = [];
+
+    // Active shooting stars (comets with smooth tapering luminous tails)
+    const meteors = [];
+    let meteorCooldown = 0.8;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      elCanvas.width = Math.floor(width * dpr);
+      elCanvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    const bodyFill =
-      `M -40 30 C 180 14, 340 330, 720 336 C 1100 330, 1260 14, 1480 30 L 1480 ${h} L -40 ${h} Z`;
+    function seedStars() {
+      stars.length = 0;
+      const maxR = Math.hypot(width, height) * 0.62;
+      for (let i = 0; i < STAR_COUNT; i++) {
+        const radius = 65 + Math.pow(Math.random(), 0.72) * maxR;
+        const angle = Math.random() * Math.PI * 2;
+        stars.push({
+          radius,
+          angle,
+          // Inner stars swirl slightly faster than outer stars
+          speed: (0.018 + (1 - radius / maxR) * 0.045) * (Math.random() > 0.1 ? 1 : 1.4),
+          size: 0.7 + Math.random() * 1.5,
+          alpha: 0.16 + Math.random() * 0.56,
+          twinklePhase: Math.random() * Math.PI * 2
+        });
+      }
+    }
 
-    elWaves.innerHTML =
-      `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">` +
-      `<defs>` +
-      `<linearGradient id="waveBody" x1="0" y1="0" x2="0" y2="1">` +
-      `<stop offset="0%" style="stop-color: var(--wave-fill-a); stop-opacity: 0.92;"/>` +
-      `<stop offset="100%" style="stop-color: var(--wave-fill-b); stop-opacity: 0.98;"/>` +
-      `</linearGradient>` +
-      `</defs>` +
-      `<path d="${bodyFill}" fill="url(#waveBody)"/>` +
-      `<g style="color: var(--ink-bright);">${lines.join("")}</g>` +
-      `</svg>`;
+    function spawnMeteor() {
+      const fromRight = Math.random() > 0.35;
+      const startX = fromRight
+        ? width * (0.35 + Math.random() * 0.75)
+        : width * (0.05 + Math.random() * 0.4);
+      const startY = -20 + Math.random() * height * 0.32;
+      const speed = 420 + Math.random() * 280;
+      const angle = fromRight
+        ? Math.PI * (0.76 + Math.random() * 0.12)
+        : Math.PI * (0.16 + Math.random() * 0.12);
+
+      meteors.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        // Gentle orbital curve angular drift so each shooting star arcs softly
+        curve: (Math.random() - 0.5) * 0.28,
+        length: 95 + Math.random() * 115,
+        life: 0,
+        maxLife: 1.05 + Math.random() * 0.65
+      });
+    }
+
+    function drawFrame(dt, timeSec) {
+      const isLight = state.theme === "light";
+      const rgb = isLight ? "15, 15, 22" : "245, 245, 255";
+      ctx.clearRect(0, 0, width, height);
+
+      // Center the swirl behind the right-side hero orbital dial on desktop
+      const cx = width >= 960 ? width * 0.74 : width * 0.5;
+      const cy = Math.min(height * 0.36, 300);
+
+      // Subtle atmospheric vortex ring glow
+      const halo = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.min(width, height) * 0.42);
+      if (isLight) {
+        halo.addColorStop(0, "rgba(0, 0, 0, 0.045)");
+        halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+      } else {
+        halo.addColorStop(0, "rgba(255, 255, 255, 0.075)");
+        halo.addColorStop(0.5, "rgba(180, 180, 210, 0.025)");
+        halo.addColorStop(1, "rgba(0, 0, 0, 0)");
+      }
+      ctx.fillStyle = halo;
+      ctx.fillRect(0, 0, width, height);
+
+      // Faint swirling spiral orbital tracks
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-0.22);
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 3; i++) {
+        const rx = 145 + i * 118;
+        const ry = rx * 0.48;
+        const rotOffset = timeSec * (0.04 + i * 0.015) * (i % 2 === 0 ? 1 : -1);
+        ctx.save();
+        ctx.rotate(rotOffset * 0.15);
+        ctx.strokeStyle = isLight
+          ? `rgba(0, 0, 0, ${(0.065 - i * 0.015).toFixed(3)})`
+          : `rgba(255, 255, 255, ${(0.07 - i * 0.016).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+
+      // Update & draw swirling stars
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        if (!reduceMotion) s.angle += s.speed * dt;
+        const ex = cx + Math.cos(s.angle) * s.radius;
+        const ey = cy + Math.sin(s.angle) * s.radius * 0.56;
+        if (ex < -10 || ex > width + 10 || ey < -10 || ey > height + 10) continue;
+
+        const twinkle = 0.72 + 0.28 * Math.sin(timeSec * 1.4 + s.twinklePhase);
+        const a = Math.max(0.05, s.alpha * twinkle * (isLight ? 0.55 : 0.9));
+        ctx.fillStyle = `rgba(${rgb}, ${a.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(ex, ey, s.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Spawn & draw shooting stars with tapering tails
+      if (!reduceMotion) {
+        meteorCooldown -= dt;
+        if (meteorCooldown <= 0 && meteors.length < 3) {
+          spawnMeteor();
+          meteorCooldown = 1.6 + Math.random() * 2.1;
+        }
+      }
+
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        m.life += dt;
+        if (m.life >= m.maxLife) {
+          meteors.splice(i, 1);
+          continue;
+        }
+
+        // Apply slight orbital bend to velocity vector
+        const cos = Math.cos(m.curve * dt);
+        const sin = Math.sin(m.curve * dt);
+        const nvx = m.vx * cos - m.vy * sin;
+        const nvy = m.vx * sin + m.vy * cos;
+        m.vx = nvx;
+        m.vy = nvy;
+
+        m.x += m.vx * dt;
+        m.y += m.vy * dt;
+
+        const p = m.life / m.maxLife;
+        const fade = p < 0.15 ? p / 0.15 : (1 - p) / 0.85;
+        const mag = Math.hypot(m.vx, m.vy) || 1;
+        const tx = m.x - (m.vx / mag) * m.length;
+        const ty = m.y - (m.vy / mag) * m.length;
+
+        const grad = ctx.createLinearGradient(m.x, m.y, tx, ty);
+        const headAlpha = (isLight ? 0.65 : 0.92) * fade;
+        grad.addColorStop(0, `rgba(${rgb}, ${headAlpha.toFixed(3)})`);
+        grad.addColorStop(0.32, `rgba(${rgb}, ${(headAlpha * 0.38).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${rgb}, 0)`);
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = isLight ? 1.5 : 1.8;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(m.x, m.y);
+        ctx.stroke();
+
+        // Luminous shooting star head
+        ctx.fillStyle = `rgba(${rgb}, ${headAlpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, 2.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function loop(ts) {
+      if (document.hidden) {
+        lastTime = ts;
+        rafId = requestAnimationFrame(loop);
+        return;
+      }
+      if (!lastTime) lastTime = ts;
+      const dt = Math.min(0.05, (ts - lastTime) / 1000);
+      lastTime = ts;
+      drawFrame(dt, ts / 1000);
+      if (!reduceMotion) {
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    resize();
+    seedStars();
+    // Pre-seed one visible shooting star on initial paint so the sky feels alive immediately
+    spawnMeteor();
+    meteors[0].x = width * 0.62;
+    meteors[0].y = height * 0.18;
+    meteors[0].life = 0.25;
+    drawFrame(0.016, 0.5);
+
+    if (!reduceMotion) {
+      rafId = requestAnimationFrame(loop);
+    }
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        resize();
+        seedStars();
+        drawFrame(0.016, performance.now() / 1000);
+      }, 120);
+    });
   }
 
   function renderIcons() {
@@ -236,7 +418,7 @@
   }
 
   /* ========================================================================
-     2. Futuristic Sky-ish Web Audio Ambient Synth + Soft UI Chimes
+     2. Futuristic Sky-ish Web Audio Synth + Soft UI Chimes
      ======================================================================== */
   const SkyAudio = (() => {
     let ctx = null;
@@ -258,7 +440,6 @@
       if (started || !ctx) return;
       started = true;
 
-      // Airy open suspended sky chord (C4, G4, D5, A5)
       const freqs = [261.63, 392.0, 587.33, 880.0];
       const padFilter = ctx.createBiquadFilter();
       padFilter.type = "lowpass";
@@ -266,7 +447,6 @@
       padFilter.Q.value = 0.7;
       padFilter.connect(masterGain);
 
-      // Slow breathing shimmer on filter cutoff
       const lfo = ctx.createOscillator();
       const lfoGain = ctx.createGain();
       lfo.type = "sine";
@@ -288,7 +468,6 @@
         osc.start();
       });
 
-      // Soft high-altitude wind breeze noise
       const bufferSize = ctx.sampleRate * 2;
       const noiseBuf = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
       const data = noiseBuf.getChannelData(0);
@@ -411,7 +590,7 @@
     elBtnTheme.setAttribute("aria-pressed", String(isLight));
     elThemeIcon.innerHTML = isLight ? ICONS.moon : ICONS.sun;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute("content", isLight ? "#f6f6f7" : "#050506");
+    if (metaTheme) metaTheme.setAttribute("content", isLight ? "#f6f6f8" : "#050507");
     try { localStorage.setItem(STORAGE_KEYS.theme, state.theme); } catch { /* ignore */ }
   }
 
@@ -445,7 +624,7 @@
   }
 
   /* ========================================================================
-     4. Navigation Renderers (Desktop Top Bar + Mobile Overlay)
+     4. Navigation & Subject Toggles
      ======================================================================== */
   function renderNavs() {
     elSubjectButtons.innerHTML = "";
@@ -795,8 +974,8 @@
     const ctas = document.createElement("div");
     ctas.className = "cta-row";
     ctas.innerHTML =
-      `<a class="footer-btn btn-primary" href="mailto:${escapeHtml(RESUME.email)}"><span>Send Email</span><span class="btn-circle">${ICONS["arrow-up-right"]}</span></a>` +
-      `<button type="button" class="footer-btn" id="btn-stage-print"><span>Print Resume</span><span class="btn-circle">${ICONS["arrow-up-right"]}</span></button>`;
+      `<a class="btn-island btn-primary" href="mailto:${escapeHtml(RESUME.email)}"><span>Send Email</span><span class="btn-circle">${ICONS["arrow-up-right"]}</span></a>` +
+      `<button type="button" class="btn-island" id="btn-stage-print"><span>Print Resume</span><span class="btn-circle">${ICONS["arrow-up-right"]}</span></button>`;
     ctas.querySelector("#btn-stage-print").addEventListener("click", () => window.print());
     wrap.appendChild(ctas);
     return wrap;
@@ -998,7 +1177,6 @@
      ======================================================================== */
   function init() {
     renderIcons();
-    renderHeroWaves();
     buildPrintResume();
 
     try { setTheme(localStorage.getItem(STORAGE_KEYS.theme) || "dark"); } catch { setTheme("dark"); }
@@ -1017,6 +1195,7 @@
 
     renderNavs();
     selectSubject(initial, false, false);
+    startSkyCanvas();
 
     elBrandLink.addEventListener("click", (e) => {
       e.preventDefault();
@@ -1034,10 +1213,6 @@
     elBtnFooterPrint.addEventListener("click", () => window.print());
     elBtnEnter.addEventListener("click", () => {
       SkyAudio.playChime(523.25, 0.28);
-      scrollToStage();
-    });
-    elBtnHeroEmblem.addEventListener("click", () => {
-      SkyAudio.playChime(659.25, 0.3);
       scrollToStage();
     });
     elBtnQuickCopy.addEventListener("click", () => copyText(RESUME.email, "email", elQuickCopyLabel));

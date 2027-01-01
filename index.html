@@ -9,11 +9,11 @@
     content="Portfolio of Rizaldi Sakim Suhadi — Production Administrator and Computer Science undergraduate working across Linux, IIoT automation, ERP systems, and cybersecurity."
   />
   <meta name="theme-color" content="#050506" />
-  <!-- Clean monochrome geometric 4-petal star emblem favicon (matches brand mark) -->
+  <!-- Original Orbital Node favicon (distinct from any reference) -->
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M16 5.5c.8 5.2 5.3 9.7 10.5 10.5-5.2.8-9.7 5.3-10.5 10.5-.8-5.2-5.3-9.7-10.5-10.5 5.2-.8 9.7-5.3 10.5-10.5z' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='2.1' fill='%2309090b'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%23ffffff'/%3E%3Cellipse cx='16' cy='16' rx='11.5' ry='4.6' fill='none' stroke='%23ffffff' stroke-width='1.8' transform='rotate(-28 16 16)'/%3E%3Ccircle cx='25.2' cy='11.1' r='2.1' fill='%23ffffff'/%3E%3C/svg%3E"
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,42 +26,28 @@
 <body class="crt-off">
   <a class="skip-link" href="#stage-shell">Skip to resume content</a>
 
-  <!-- Subtle fixed sky & atmospheric layers (GPU-safe) -->
-  <div class="sky-backdrop" aria-hidden="true">
-    <div class="sky-glow"></div>
-    <div class="sky-stars">
-      <span class="star" style="top:14%;left:13%;"></span>
-      <span class="star" style="top:28%;left:82%;"></span>
-      <span class="star" style="top:19%;left:68%;"></span>
-      <span class="star" style="top:46%;left:22%;"></span>
-      <span class="star" style="top:41%;left:76%;"></span>
-      <span class="star" style="top:58%;left:36%;"></span>
-      <span class="streak" style="top:10%;left:20%;--d:7s;--delay:0s;"></span>
-      <span class="streak" style="top:6%;left:78%;--d:9s;--delay:-3s;"></span>
-      <span class="streak" style="top:34%;left:34%;--d:8s;--delay:-5s;"></span>
-      <span class="streak" style="top:26%;left:64%;--d:10s;--delay:-1.5s;"></span>
-    </div>
-  </div>
+  <!-- Live Swirling Cosmic Canvas + Shooting Stars -->
+  <canvas id="sky-canvas" class="sky-canvas" aria-hidden="true"></canvas>
   <div class="grain-overlay" aria-hidden="true"></div>
   <div class="crt-overlay" aria-hidden="true"></div>
 
-  <!-- Top Minimal Header Bar (mirrors Onion AI reference) -->
-  <header class="top-nav">
-    <div class="top-nav-inner">
+  <!-- Detached Floating Island Navigation Bar -->
+  <div class="floating-nav-wrap">
+    <header class="floating-nav">
       <a class="brand" href="#summary" id="brand-link" aria-label="Rizaldi Sakim Suhadi home">
-        <span class="brand-mark" data-icon="emblem" aria-hidden="true"></span>
+        <span class="brand-mark" data-icon="orbit" aria-hidden="true"></span>
         <span class="brand-name">Rizaldi</span>
       </a>
 
-      <nav class="top-links" id="subject-buttons" aria-label="Resume subject toggles"></nav>
+      <nav class="nav-links" id="subject-buttons" aria-label="Resume subject toggles"></nav>
 
-      <div class="top-actions">
+      <div class="nav-actions">
         <button
           type="button"
           id="btn-toggle-audio"
           class="icon-pill"
           aria-pressed="false"
-          title="Toggle futuristic sky ambience &amp; UI sound (shortcut m)"
+          title="Toggle futuristic sky ambience &amp; UI chimes (shortcut m)"
           aria-label="Toggle sky sound"
         >
           <span class="audio-bars" aria-hidden="true">
@@ -81,8 +67,6 @@
           <span class="pill-icon" id="theme-icon" aria-hidden="true"></span>
         </button>
 
-        <button type="button" class="nav-cta" id="btn-nav-print">Print CV</button>
-
         <button
           type="button"
           class="hamburger-btn"
@@ -95,48 +79,38 @@
           <span></span>
         </button>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
 
-  <!-- Mobile Full-Screen Glass Navigation Overlay -->
+  <!-- Full-Screen Mobile Glass Navigation Overlay -->
   <div id="mobile-menu-overlay" class="mobile-menu" hidden>
     <nav class="mobile-menu-links" id="mobile-subject-buttons" aria-label="Mobile resume navigation"></nav>
   </div>
 
-  <!-- Hero Section (mirrors Onion AI vertical symmetry + sweeping monochrome waves) -->
+  <!-- Unique Asymmetric Editorial Split Hero -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-content reveal">
-      <p class="hero-eyebrow">
-        <span class="eyebrow-icon" data-icon="spark" aria-hidden="true"></span>
-        <span>Jeddah, Saudi Arabia · Production &amp; IIoT</span>
-      </p>
+    <div class="hero-left reveal">
+      <p class="hero-eyebrow">Jeddah, Saudi Arabia · Linux &amp; IIoT</p>
 
       <h1 id="hero-title" class="hero-title">
-        Rizaldi Sakim Suhadi.<br />
-        Built for Linux &amp; IIoT.
+        Rizaldi Sakim<br />Suhadi.
       </h1>
 
       <p class="hero-sub">
-        Production Administrator. CS Undergrad. Systems &amp; Security.
+        Production Administrator and Computer Science undergraduate pairing manufacturing operations with Linux infrastructure, IoT automation, and cybersecurity.
       </p>
 
-      <div class="hero-cta-wrap">
-        <button type="button" class="hero-cta" id="btn-enter-portfolio">
+      <div class="hero-cta-row">
+        <button type="button" class="btn-island btn-primary" id="btn-enter-portfolio">
           <span>Explore Resume</span>
+          <span class="btn-circle" data-icon="arrow-up-right" aria-hidden="true"></span>
         </button>
-        <div class="hero-beam" aria-hidden="true"></div>
-        <button
-          type="button"
-          class="hero-emblem-card"
-          id="btn-hero-emblem"
-          title="Click to jump to Resume (or toggle Sky Sound)"
-          aria-label="Explore Resume"
-        >
-          <span class="emblem-inner" data-icon="emblem" aria-hidden="true"></span>
+        <button type="button" class="btn-island" id="btn-nav-print">
+          <span>Print CV</span>
+          <span class="btn-circle" data-icon="arrow-up-right" aria-hidden="true"></span>
         </button>
       </div>
 
-      <!-- Quiet quick contact row preserving gg+key shortcuts -->
       <div class="hero-quick-row" role="navigation" aria-label="Quick contact links">
         <a class="quick-link" href="mailto:rizaldisakims@gmail.com" data-chord="gge" title="Email (gge)">
           <span class="quick-ico" data-icon="mail"></span><span>Email</span>
@@ -156,13 +130,23 @@
       </div>
     </div>
 
-    <!-- Sweeping Monochrome Layered Contour Waves (inspired by Onion AI) -->
-    <div id="hero-waves" class="hero-waves" aria-hidden="true"></div>
+    <!-- Calm right-side open space showing subtle orbital focus ring -->
+    <div class="hero-right reveal" style="--reveal-delay: 100ms;" aria-hidden="true">
+      <div class="orbit-dial">
+        <span class="dial-ring dial-ring-1"></span>
+        <span class="dial-ring dial-ring-2"></span>
+        <span class="dial-satellite"><span class="sat-dot"></span></span>
+        <div class="dial-core">
+          <span class="dial-icon" data-icon="orbit"></span>
+          <span class="dial-coord">21.49° N · 39.19° E</span>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Main Double-Bezel Resume Stage -->
   <div class="main-wrap">
-    <main class="stage-shell reveal" id="stage-shell" style="--reveal-delay: 120ms;" aria-label="Resume content viewer">
+    <main class="stage-shell reveal" id="stage-shell" style="--reveal-delay: 140ms;" aria-label="Resume content viewer">
       <div class="stage-core">
         <div class="stage-header">
           <div class="stage-title-group">
@@ -172,16 +156,13 @@
           <span id="stage-meta" class="stage-meta">6 highlights</span>
         </div>
 
-        <!-- Contextual per-subject inner filter / toggle chips -->
         <div id="subtoggle-bar" class="subtoggle-bar" hidden></div>
 
-        <!-- Dynamic resume content -->
         <div id="stage-content" class="stage-content" tabindex="0"></div>
 
-        <!-- Quiet status footer inside stage -->
         <div class="stage-footer">
           <span id="status-message" class="status-message" role="status" aria-live="polite">
-            Toggle subjects above or press ? for keyboard shortcuts
+            Use subject toggles or press ? for keyboard shortcuts
           </span>
           <div class="stage-footer-controls">
             <span id="status-pos" class="status-pos">1/6</span>
@@ -211,7 +192,7 @@
 
     <footer class="site-footer">
       <p class="footer-meta">Rizaldi Sakim Suhadi · Jeddah, Saudi Arabia</p>
-      <button type="button" class="footer-btn" id="btn-footer-print">
+      <button type="button" class="btn-island" id="btn-footer-print">
         <span>Print Resume</span>
         <span class="btn-circle" data-icon="arrow-up-right" aria-hidden="true"></span>
       </button>
@@ -239,7 +220,7 @@
     </div>
   </div>
 
-  <!-- Clean Printable Resume Layout (visible only on print) -->
+  <!-- Clean Printable Resume Layout -->
   <section id="print-resume" class="print-resume" aria-hidden="true"></section>
 
   <script src="app.js" defer></script>
